@@ -1,0 +1,352 @@
+@import "../../../styles/variables";
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+  gap: 0.3rem;
+
+  label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: $text-secondary;
+    margin-bottom: 0.1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .error-msg {
+    margin: 0.25rem 0 0 0;
+    font-size: 0.78125rem;
+    color: $color-papaya-text;
+    font-weight: 500;
+  }
+}
+
+// Custom Tactile Radio Group
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84375rem;
+    font-weight: 500;
+    color: $text-secondary;
+    cursor: pointer;
+    user-select: none;
+    margin: 0;
+    transition: color $transition-fast;
+
+    input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border: 1.5px solid $border-strong;
+      border-radius: 50%;
+      outline: none;
+      margin: 0;
+      background-color: $surface-1;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: all $transition-fast;
+
+      &::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        transform: scale(0);
+        background-color: $btn-primary-bg;
+        transition: transform 120ms ease;
+      }
+
+      &:checked {
+        border-color: $btn-primary-bg;
+
+        &::before {
+          transform: scale(1);
+        }
+      }
+
+      &:focus-visible {
+        box-shadow: var(--focus-ring);
+      }
+    }
+
+    &:hover {
+      color: $text-primary;
+
+      input[type="radio"] {
+        border-color: $border-focus;
+      }
+    }
+  }
+}
+
+// Custom Tactile Checkbox Group
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+  margin: 0;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84375rem;
+    font-weight: 500;
+    color: $text-secondary;
+    cursor: pointer;
+    user-select: none;
+    margin: 0;
+    transition: color $transition-fast;
+
+    input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border: 1.5px solid $border-strong;
+      border-radius: $radius-xs;
+      outline: none;
+      margin: 0;
+      background-color: $surface-1;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: all $transition-fast;
+
+      &::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        transform: scale(0);
+        background-color: $btn-primary-text;
+        clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        transition: transform 120ms ease;
+      }
+
+      &:checked {
+        background-color: $btn-primary-bg;
+        border-color: $btn-primary-bg;
+
+        &::before {
+          transform: scale(1);
+        }
+      }
+
+      &:focus-visible {
+        box-shadow: var(--focus-ring);
+      }
+    }
+
+    &:hover {
+      color: $text-primary;
+
+      input[type="checkbox"] {
+        border-color: $border-focus;
+      }
+    }
+  }
+}
+
+// Compact Tactile Number Stepper
+.number-input {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  max-width: 140px;
+
+  input {
+    width: 100%;
+    height: 36px;
+    padding: 0 1.75rem 0 0.75rem;
+    font-size: 0.875rem;
+    font-family: $font-mono;
+    color: $text-primary;
+    background-color: $surface-1;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    outline: none;
+    appearance: textfield;
+    -webkit-appearance: textfield;
+    -moz-appearance: textfield;
+    box-shadow: $shadow-sm;
+    transition: all $transition-fast;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    &:focus {
+      border-color: $border-focus;
+      box-shadow: var(--focus-ring);
+    }
+  }
+
+  .number-input-controls {
+    position: absolute;
+    right: 1px;
+    top: 1px;
+    bottom: 1px;
+    width: 24px;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid $border-color;
+    overflow: hidden;
+    border-radius: 0 ($radius-sm - 1px) ($radius-sm - 1px) 0;
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      outline: none;
+      background-color: $surface-2;
+      color: $text-secondary;
+      cursor: pointer;
+      transition: all $transition-fast;
+
+      &:hover {
+        background-color: $surface-hover;
+        color: $text-primary;
+      }
+
+      &:nth-child(1) {
+        border-bottom: 1px solid $border-color;
+      }
+    }
+  }
+}
+
+// Consistent Select Dropdown
+.select-wrapper {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+
+  .select {
+    width: 100%;
+    height: 38px;
+    padding: 0 1.85rem 0 0.75rem;
+    font-size: 0.84375rem;
+    font-family: $font-family;
+    color: $text-primary;
+    background-color: $surface-1;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    box-shadow: $shadow-sm;
+    transition: border-color $transition-fast, background-color $transition-fast, box-shadow $transition-fast;
+
+    &:hover {
+      border-color: $border-strong;
+    }
+
+    &:focus {
+      border-color: $border-focus;
+      box-shadow: var(--focus-ring);
+    }
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='%2388837a'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5' /%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
+}
+
+// Suggestion Input
+.sugg-text-form {
+  position: relative;
+  width: 100%;
+
+  .sugg-text-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 0.75rem;
+    font-size: 0.84375rem;
+    font-family: $font-family;
+    color: $text-primary;
+    background-color: $surface-1;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    outline: none;
+    box-shadow: $shadow-sm;
+    transition: border-color $transition-fast, background-color $transition-fast, box-shadow $transition-fast;
+
+    &:focus {
+      border-color: $border-focus;
+      box-shadow: var(--focus-ring);
+    }
+  }
+
+  .suggestions {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background-color: $surface-elevated;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    box-shadow: $shadow-modal;
+    max-height: 220px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+
+    &.hidden {
+      display: none !important;
+    }
+
+    .suggestion {
+      width: 100%;
+      text-align: left;
+      padding: 0.5rem 0.75rem;
+      background: none;
+      border: none;
+      color: $text-primary;
+      font-size: 0.8125rem;
+      font-family: $font-family;
+      cursor: pointer;
+      transition: all $transition-fast;
+
+      &:not(:last-child) {
+        border-bottom: 1px solid $border-color;
+      }
+
+      &.selected,
+      &:hover {
+        background-color: $surface-2;
+        color: $text-primary;
+        font-weight: 600;
+      }
+    }
+  }
+}

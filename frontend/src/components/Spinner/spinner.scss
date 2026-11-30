@@ -1,0 +1,20 @@
+@import "../../styles/variables";
+
+@keyframes spin {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.spinner {
+	margin: 0;
+	width: 1.5rem;
+	height: 1.5rem;
+	fill: $cbit-blue;
+	color: $border-strong;
+	animation: spin 0.85s linear infinite;
+}

@@ -1,0 +1,529 @@
+@import "../../../styles/variables";
+
+// =============================================================================
+// SITE HEADER & ARCHIVAL NAVIGATION
+// =============================================================================
+
+.site-header {
+  background-color: $surface-1;
+  border-bottom: 1px solid $border-color;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  .header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  // Brand Logo & Archival Wordmark
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: $text-primary;
+    line-height: 1;
+
+    .brand-symbol-img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-badge {
+      background-color: $btn-primary-bg;
+      color: $btn-primary-text;
+      font-family: $font-mono;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.55rem;
+      border-radius: $radius-xs;
+      display: inline-block;
+      box-shadow: $shadow-xs;
+      transition: background-color $transition-fast, color $transition-fast;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+
+      .brand-name {
+        font-family: $font-heading;
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: $text-primary;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+
+      .brand-sub {
+        font-family: $font-body;
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: $text-muted;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+    }
+
+    &:hover {
+      text-decoration: none;
+
+      .brand-name {
+        color: $color-accent;
+      }
+    }
+  }
+
+  // Desktop Navigation
+  .nav-desktop {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    @media (max-width: $breakpoint-md) {
+      display: none !important;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: $text-secondary;
+      text-decoration: none;
+      padding: 0.45rem 0.75rem;
+      border-radius: $radius-sm;
+      transition: all $transition-fast;
+
+      &:hover {
+        color: $text-primary;
+        background-color: $surface-2;
+        text-decoration: none;
+      }
+
+      &.active {
+        color: $text-primary;
+        font-weight: 600;
+        background-color: $surface-2;
+        box-shadow: inset 0 -2px 0 $color-accent;
+      }
+
+      &.admin-quiet {
+        color: $text-muted;
+
+        &:hover {
+          color: $text-primary;
+        }
+      }
+    }
+
+    .admin-menu-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-left: 0.5rem;
+      border-left: 1px solid $border-color;
+
+      .nav-logout-btn {
+        background: none;
+        border: 1px solid $border-color;
+        padding: 0.35rem 0.65rem;
+        border-radius: $radius-sm;
+        font-size: 0.78125rem;
+        font-weight: 500;
+        color: $text-muted;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        cursor: pointer;
+        transition: all $transition-fast;
+
+        &:hover {
+          background-color: $surface-2;
+          color: $color-error;
+          border-color: $color-error-border;
+        }
+      }
+    }
+  }
+
+  // Theme Toggle Button
+  .theme-toggle-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $surface-1;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    color: $text-secondary;
+    cursor: pointer;
+    font-size: 0.875rem;
+    box-shadow: $shadow-xs;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: $surface-2;
+      border-color: $border-strong;
+      color: $text-primary;
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+
+  // Mobile Header Controls
+  .mobile-header-actions {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+
+    @media (max-width: $breakpoint-md) {
+      display: inline-flex !important;
+    }
+
+    .mobile-nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      background: $surface-1;
+      border: 1px solid $border-color;
+      border-radius: $radius-sm;
+      color: $text-secondary;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all $transition-fast;
+
+      &:hover {
+        background-color: $surface-2;
+        color: $text-primary;
+        border-color: $border-strong;
+      }
+    }
+  }
+
+  // Mobile Navigation Drawer
+  .mobile-nav-drawer {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 1.25rem 1.25rem 1.25rem;
+    background-color: $surface-1;
+    border-top: 1px solid $border-color;
+    gap: 0.35rem;
+    box-shadow: $shadow-md;
+
+    @media (min-width: ($breakpoint-md + 1px)) {
+      display: none !important;
+    }
+
+    .mobile-nav-link {
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: $text-secondary;
+      text-decoration: none;
+      border-radius: $radius-sm;
+      transition: all $transition-fast;
+
+      &:hover {
+        background-color: $surface-2;
+        color: $text-primary;
+        text-decoration: none;
+      }
+
+      &.active {
+        color: $text-primary;
+        font-weight: 600;
+        background-color: $surface-2;
+        border-left: 3px solid $color-accent;
+      }
+    }
+
+    .mobile-logout-btn {
+      margin-top: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      background: none;
+      border: 1px solid $border-color;
+      border-radius: $radius-sm;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: $color-error;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      text-align: left;
+
+      &:hover {
+        background-color: $color-error-light;
+        border-color: $color-error-border;
+      }
+    }
+  }
+}
+
+// =============================================================================
+// SECONDARY VIEW HEADER
+// =============================================================================
+
+.view-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid $border-color;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+
+  .view-header-content {
+    flex: 1;
+    min-width: 240px;
+
+    .view-title {
+      font-family: $font-heading;
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0 0 0.35rem 0;
+      letter-spacing: -0.025em;
+    }
+
+    .view-subtitle {
+      font-size: 0.9rem;
+      color: $text-muted;
+      margin: 0;
+      line-height: 1.45;
+    }
+  }
+
+  .view-header-action {
+    display: flex;
+    align-items: center;
+
+    .view-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background-color: $btn-secondary-bg;
+      border: 1px solid $btn-secondary-border;
+      border-radius: $radius-sm;
+      color: $btn-secondary-text;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: $shadow-xs;
+      transition: all $transition-fast;
+
+      &:hover {
+        background-color: $btn-secondary-hover;
+        color: $text-primary;
+        border-color: $border-strong;
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+// =============================================================================
+// EDITORIAL ARCHIVAL FOOTER
+// =============================================================================
+
+.site-footer {
+  margin-top: auto;
+  background-color: $surface-1;
+  border-top: 1px solid $border-color;
+  padding: 3rem 1.25rem 2.25rem;
+  color: $text-muted;
+  font-size: 0.84375rem;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  .footer-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  // --- Upper Row: Brand & Navigation ---
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 3rem;
+
+    @media (max-width: $breakpoint-md) {
+      flex-direction: column;
+      gap: 2rem;
+    }
+  }
+
+  // 1. Brand Section
+  .footer-brand-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 520px;
+
+    .footer-logo-link {
+      display: inline-block;
+      line-height: 1;
+      width: fit-content;
+
+      &:focus-visible {
+        outline: 2px solid $border-focus;
+        outline-offset: 3px;
+        border-radius: $radius-xs;
+      }
+    }
+
+    .footer-logo-img {
+      height: 28px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .footer-description {
+      font-size: 0.875rem;
+      color: $text-secondary;
+      margin: 0;
+      line-height: 1.5;
+      font-family: $font-body;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.775rem;
+      color: $text-muted;
+      margin: 0;
+      line-height: 1.45;
+    }
+  }
+
+  // 2. Navigation Section
+  .footer-nav-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    @media (max-width: $breakpoint-md) {
+      width: 100%;
+    }
+
+    .footer-nav-heading {
+      font-family: $font-heading;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: $text-primary;
+      margin: 0;
+    }
+
+    .footer-nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+
+      @media (max-width: $breakpoint-md) {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+      }
+
+      li {
+        margin: 0;
+        padding: 0;
+      }
+
+      .footer-nav-link {
+        color: $text-secondary;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: color $transition-fast;
+        display: inline-block;
+
+        &:hover {
+          color: $color-accent;
+          text-decoration: underline;
+        }
+
+        &:focus-visible {
+          outline: 2px solid $border-focus;
+          outline-offset: 2px;
+          border-radius: 2px;
+        }
+      }
+    }
+  }
+
+  // --- Lower Row: Copyright & Legal Notice ---
+  .footer-bottom {
+    padding-top: 1.5rem;
+    border-top: 1px solid $border-color;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.775rem;
+    color: $text-muted;
+
+    @media (max-width: $breakpoint-md) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .footer-legal-primary {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      line-height: 1.4;
+
+      .footer-legal-separator {
+        color: $border-strong;
+        font-size: 0.7rem;
+      }
+    }
+
+    .footer-legal-secondary {
+      margin: 0;
+      line-height: 1.4;
+      color: $text-muted;
+    }
+  }
+}
+
+// Legacy classes
+.meta-footer,
+.header {
+  margin-bottom: 1.5rem;
+}

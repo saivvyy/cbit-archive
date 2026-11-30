@@ -1,0 +1,110 @@
+[
+  {
+    "code": "CIVIL",
+    "name": "Civil Engineering",
+    "aliases": ["CIV"]
+  },
+  {
+    "code": "MECH",
+    "name": "Mechanical Engineering",
+    "aliases": ["MECHANICAL"]
+  },
+  {
+    "code": "EEE",
+    "name": "Electrical & Electronics Engineering",
+    "aliases": [
+      "ELECTRICAL AND ELECTRONICS ENGINEERING",
+      "ELECTRICAL & ELECTRONICS ENGINEERING"
+    ]
+  },
+  {
+    "code": "ECE",
+    "name": "Electronics & Communications Engineering",
+    "aliases": [
+      "ELECTRONICS AND COMMUNICATION ENGINEERING",
+      "ELECTRONICS & COMMUNICATION ENGINEERING",
+      "ELECTRONICS & COMMUNICATIONS ENGINEERING"
+    ]
+  },
+  {
+    "code": "CSE",
+    "name": "Computer Science & Engineering",
+    "aliases": [
+      "COMP",
+      "COMPUTER SCIENCE",
+      "COMPUTER SCIENCE AND ENGINEERING",
+      "COMPUTER SCIENCE & ENGINEERING"
+    ]
+  },
+  {
+    "code": "CSM",
+    "name": "CSE (Artificial Intelligence & Machine Learning)",
+    "aliases": [
+      "AI&ML",
+      "AI & ML",
+      "AIML",
+      "CSE-AIML",
+      "CSE(AIML)",
+      "CSE (AIML)",
+      "CSE-AI&ML",
+      "CSE (AI&ML)",
+      "CSE (AI & ML)"
+    ]
+  },
+  {
+    "code": "CET",
+    "name": "CSE (IoT & Cyber Security including Blockchain Technology)",
+    "aliases": [
+      "CSE-IOT",
+      "IOT",
+      "CSE(IOT)",
+      "CSE (IOT)",
+      "CSE-CET",
+      "CS-IOT",
+      "CSIOT",
+      "CSBCT",
+      "CSE(IOT, CSBCT)",
+      "CSE (IoT, CSBCT)",
+      "CSE(IOT & CSBCT)",
+      "CSE (IoT & CSBCT)"
+    ]
+  },
+  {
+    "code": "IT",
+    "name": "Information Technology",
+    "aliases": [
+      "INFO TECH",
+      "INFOTECH"
+    ]
+  },
+  {
+    "code": "AIDS",
+    "name": "Artificial Intelligence & Data Science",
+    "aliases": [
+      "AI&DS",
+      "AI & DS",
+      "AI AND DS",
+      "AI-DS",
+      "AD",
+      "AI_DS",
+      "ARTIFICIAL INTELLIGENCE & DATA SCIENCE",
+      "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE"
+    ]
+  },
+  {
+    "code": "CHEM",
+    "name": "Chemical Engineering",
+    "aliases": [
+      "CHE",
+      "CHEMICAL"
+    ]
+  },
+  {
+    "code": "BIOTECH",
+    "name": "Biotechnology",
+    "aliases": [
+      "BIO",
+      "BT"
+    ]
+  }
+]

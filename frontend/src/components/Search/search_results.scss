@@ -1,0 +1,379 @@
+@import "../../styles/variables";
+
+.results-container {
+  width: 100%;
+}
+
+// =============================================================================
+// LOADING & EMPTY STATES (EDITORIAL ARCHIVE)
+// =============================================================================
+
+.results-loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 4rem 1rem;
+  color: $text-muted;
+  font-size: 0.9375rem;
+
+  .loading-spinner-bar {
+    width: 20px;
+    height: 20px;
+    border: 2px solid $border-color;
+    border-top-color: $text-primary;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  .loading-label {
+    font-family: $font-heading;
+    font-size: 1.05rem;
+    font-style: italic;
+  }
+}
+
+.results-empty-guide {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: $text-muted;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+
+  p {
+    margin: 0;
+    max-width: 520px;
+    margin: 0 auto;
+    font-style: italic;
+  }
+}
+
+.results-none {
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  background-color: $surface-1;
+  box-shadow: $shadow-sm;
+  margin: 1.5rem 0;
+
+  .none-title {
+    font-family: $font-heading;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.02em;
+  }
+
+  .none-desc {
+    font-size: 0.9rem;
+    color: $text-muted;
+    max-width: 460px;
+    margin: 0 auto 1.5rem auto;
+    line-height: 1.55;
+  }
+
+  .none-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+
+    .btn-text-action {
+      background: none;
+      border: none;
+      color: $color-accent;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 0;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .separator {
+      color: $border-strong;
+      font-size: 0.75rem;
+    }
+  }
+}
+
+// =============================================================================
+// RESULTS HEADER TOOLBAR
+// =============================================================================
+
+.results-header-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+
+  .results-count {
+    font-size: 0.84375rem;
+    color: $text-muted;
+
+    strong {
+      color: $text-primary;
+      font-weight: 600;
+    }
+  }
+
+  .results-filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+
+    @media (max-width: $breakpoint-xs) {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .control-cell {
+      min-width: 140px;
+
+      @media (max-width: $breakpoint-xs) {
+        min-width: 100%;
+      }
+
+      .filter-dropdown-trigger {
+        height: 34px;
+        font-size: 0.8125rem;
+        padding: 0 0.65rem;
+      }
+    }
+  }
+}
+
+// =============================================================================
+// ARCHIVAL RESULT CARDS
+// =============================================================================
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.result-row {
+  background-color: $surface-1;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  padding: 0.95rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-shadow: $shadow-sm;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+    box-shadow: $shadow-md;
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: $breakpoint-md) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .row-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    .row-headline {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+
+      .course-name {
+        font-family: $font-body;
+        font-weight: 600;
+        font-size: 1.05rem;
+        color: $text-primary;
+        line-height: 1.35;
+      }
+
+      .course-code-tag {
+        font-family: $font-mono;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: $course-code-text;
+        background-color: $course-code-bg;
+        border: 1px solid $course-code-border;
+        padding: 0.12rem 0.5rem;
+        border-radius: $radius-xs;
+        letter-spacing: 0.02em;
+      }
+    }
+
+    .row-metadata {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+
+      .meta-tag {
+        font-size: 0.72rem;
+        font-weight: 500;
+        padding: 0.12rem 0.5rem;
+        border-radius: $radius-xs;
+        background-color: $surface-2;
+        color: $text-secondary;
+        border: 1px solid $border-color;
+        line-height: 1.25;
+
+        &.exam {
+          font-weight: 600;
+          color: $color-periwinkle-text;
+          background-color: $color-periwinkle-subtle;
+          border-color: $color-periwinkle-border;
+        }
+
+        &.year {
+          color: $text-primary;
+          font-weight: 600;
+          font-family: $font-mono;
+        }
+
+        &.note {
+          color: $text-muted;
+          font-style: italic;
+          border-style: dashed;
+        }
+
+        &.id {
+          font-family: $font-mono;
+          font-size: 0.6875rem;
+          color: $text-muted;
+        }
+      }
+    }
+  }
+
+  .row-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+
+    @media (max-width: $breakpoint-md) {
+      width: 100%;
+      justify-content: flex-end;
+      border-top: 1px solid $border-light;
+      padding-top: 0.6rem;
+    }
+
+    .btn-download-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      height: 36px;
+      padding: 0 0.95rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: $btn-primary-text;
+      background-color: $btn-primary-bg;
+      border: 1px solid $btn-primary-border;
+      border-radius: $radius-sm;
+      cursor: pointer;
+      box-shadow: $shadow-xs;
+      transition: all $transition-fast;
+
+      .download-icon {
+        font-size: 0.875rem;
+      }
+
+      &:hover:not(:disabled) {
+        background-color: $btn-primary-hover;
+        border-color: $border-strong;
+        color: $btn-primary-text;
+        box-shadow: $shadow-sm;
+        transform: translateY(-1px);
+      }
+
+      &:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+    }
+
+    .btn-view-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      height: 36px;
+      padding: 0 0.95rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: $text-primary;
+      background-color: $btn-secondary-bg;
+      border: 1px solid $btn-secondary-border;
+      border-radius: $radius-sm;
+      text-decoration: none;
+      box-shadow: $shadow-xs;
+      transition: all $transition-fast;
+
+      .pdf-icon {
+        color: $color-papaya;
+        font-size: 0.95rem;
+      }
+
+      .ext-icon {
+        font-size: 0.6875rem;
+        color: $text-muted;
+      }
+
+      &:hover {
+        background-color: $btn-secondary-hover;
+        border-color: $border-strong;
+        color: $text-primary;
+        box-shadow: $shadow-sm;
+        text-decoration: none;
+        transform: translateY(-1px);
+      }
+    }
+
+    .btn-share,
+    .btn-admin-edit {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: $btn-secondary-bg;
+      border: 1px solid $btn-secondary-border;
+      border-radius: $radius-sm;
+      color: $btn-secondary-text;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.95rem;
+      box-shadow: $shadow-xs;
+      transition: all $transition-fast;
+
+      &:hover {
+        background-color: $btn-secondary-hover;
+        color: $text-primary;
+        border-color: $border-strong;
+        text-decoration: none;
+        box-shadow: $shadow-sm;
+        transform: translateY(-1px);
+      }
+    }
+  }
+}

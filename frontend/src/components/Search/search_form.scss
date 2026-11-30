@@ -1,0 +1,354 @@
+@import "../../styles/variables";
+
+.search-view {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.search-view-header {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  .search-title {
+    font-family: $font-heading;
+    font-size: 2.35rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+
+    @media (max-width: $breakpoint-sm) {
+      font-size: 1.85rem;
+    }
+  }
+
+  .search-desc {
+    font-size: 1rem;
+    color: $text-secondary;
+    max-width: 580px;
+    margin: 0.5rem auto 1rem auto;
+    line-height: 1.5;
+
+    @media (max-width: $breakpoint-sm) {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.search-layout {
+  width: 100%;
+}
+
+// Search Form Grid & Central Search Bar
+.search-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid $border-color;
+  margin-bottom: 1.5rem;
+
+  // Prominent Central Search Input Group
+  .search-input-group {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+
+    @media (max-width: $breakpoint-xs) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .input-with-icon {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+
+      .input-icon {
+        position: absolute;
+        left: 1.15rem;
+        color: $text-muted;
+        font-size: 1.1rem;
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        height: 48px;
+        padding: 0 2.5rem 0 2.85rem;
+        font-size: 1rem;
+        font-family: $font-body;
+        color: $text-primary;
+        background-color: $surface-1;
+        border: 1px solid $border-color;
+        border-radius: $radius-md;
+        outline: none;
+        box-shadow: $shadow-sm;
+        transition: border-color $transition-fast, box-shadow $transition-fast, background-color $transition-fast;
+
+        &::placeholder {
+          color: $text-muted;
+          font-style: italic;
+        }
+
+        &:hover:not(:disabled) {
+          border-color: $border-strong;
+        }
+
+        &:focus {
+          border-color: $border-focus;
+          box-shadow: var(--focus-ring);
+        }
+      }
+
+      .input-clear-btn {
+        position: absolute;
+        right: 0.85rem;
+        background: none;
+        border: none;
+        padding: 0.25rem;
+        color: $text-muted;
+        cursor: pointer;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        transition: color $transition-fast;
+
+        &:hover {
+          color: $text-primary;
+        }
+      }
+    }
+
+    .search-btn {
+      height: 48px;
+      padding: 0 1.6rem;
+      background-color: $btn-primary-bg;
+      color: $btn-primary-text;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: 1px solid $btn-primary-border;
+      border-radius: $radius-md;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: $shadow-sm;
+      transition: all $transition-fast;
+
+      &:hover:not(:disabled) {
+        background-color: $btn-primary-hover;
+        box-shadow: $shadow-md;
+        transform: translateY(-1px);
+      }
+
+      &:active:not(:disabled) {
+        background-color: $btn-primary-active;
+        transform: translateY(0);
+      }
+
+      &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  // Filter Dropdowns Row
+  .filters-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+
+    @media (max-width: $breakpoint-sm) {
+      grid-template-columns: 1fr;
+    }
+
+    .filter-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+
+      label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: $text-secondary;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin: 0;
+      }
+    }
+  }
+
+  // Exam Segmented Control & Secondary Actions Bar
+  .controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+
+    .exam-segmented-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+
+      .control-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: $text-secondary;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .segmented-control {
+        display: inline-flex;
+        align-items: center;
+        background-color: $surface-2;
+        border: 1px solid $border-color;
+        border-radius: $radius-sm;
+        padding: 3px;
+        gap: 3px;
+        flex-wrap: wrap;
+
+        .segment-btn {
+          height: 30px;
+          padding: 0 0.85rem;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid transparent;
+          background: transparent;
+          font-size: 0.8125rem;
+          font-weight: 500;
+          color: $text-secondary;
+          border-radius: calc(#{$radius-sm} - 2px);
+          cursor: pointer;
+          user-select: none;
+          box-shadow: none;
+          transition: all $transition-fast;
+
+          &:hover:not(.selected) {
+            background-color: $surface-hover;
+            color: $text-primary;
+          }
+
+          &.exam-mid1:hover:not(.selected),
+          &.exam-mid2:hover:not(.selected) {
+            color: $color-marigold-text;
+            background-color: $color-marigold-subtle;
+            border-color: $color-marigold-border;
+          }
+
+          &.exam-see:hover:not(.selected) {
+            color: $color-periwinkle-text;
+            background-color: $color-periwinkle-subtle;
+            border-color: $color-periwinkle-border;
+          }
+
+          &.exam-supplementary:hover:not(.selected) {
+            color: $color-papaya-text;
+            background-color: $color-papaya-subtle;
+            border-color: $color-papaya-border;
+          }
+
+          &.selected {
+            font-weight: 600;
+            box-shadow: $shadow-xs;
+
+            &.exam-mid1,
+            &.exam-mid2 {
+              background-color: $color-marigold-subtle;
+              color: $color-marigold-text;
+              border-color: $color-marigold-border;
+
+              &:hover {
+                border-color: $color-marigold;
+              }
+            }
+
+            &.exam-see {
+              background-color: $color-periwinkle-subtle;
+              color: $color-periwinkle-text;
+              border-color: $color-periwinkle-border;
+
+              &:hover {
+                border-color: $color-periwinkle;
+              }
+            }
+
+            &.exam-supplementary {
+              background-color: $color-papaya-subtle;
+              color: $color-papaya-text;
+              border-color: $color-papaya-border;
+
+              &:hover {
+                border-color: $color-papaya;
+              }
+            }
+          }
+
+          &:focus-visible {
+            outline: none;
+            box-shadow: var(--focus-ring);
+          }
+
+          &:active {
+            transform: scale(0.98);
+          }
+        }
+      }
+    }
+
+    .utility-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-left: auto;
+
+      .reset-filters-btn {
+        background: none;
+        border: none;
+        color: $text-muted;
+        font-size: 0.8125rem;
+        cursor: pointer;
+        padding: 0;
+        transition: color $transition-fast;
+
+        &:hover {
+          color: $text-primary;
+          text-decoration: underline;
+        }
+      }
+
+      .share-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background-color: $btn-secondary-bg;
+        border: 1px solid $btn-secondary-border;
+        padding: 0.4rem 0.8rem;
+        border-radius: $radius-sm;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: $btn-secondary-text;
+        cursor: pointer;
+        box-shadow: $shadow-xs;
+        transition: all $transition-fast;
+
+        &:hover:not(:disabled) {
+          background-color: $btn-secondary-hover;
+          color: $text-primary;
+          border-color: $border-strong;
+        }
+
+        &:disabled {
+          opacity: 0.45;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}

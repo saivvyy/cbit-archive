@@ -1,0 +1,109 @@
+@import "../../../styles/variables";
+
+.qp-card {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: $radius-sm;
+  background-color: $surface-1;
+  border: 1px solid $border-color;
+  margin-bottom: 0.35rem;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+  }
+
+  &.approved {
+    background-color: $color-success-light;
+    border-color: $color-success-border;
+  }
+
+  .qp-data {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex-grow: 1;
+    overflow: hidden;
+
+    .course-name {
+      font-family: $font-heading;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: $text-primary;
+      text-align: left;
+      margin: 0;
+    }
+
+    .error-msg {
+      padding-left: 0;
+      color: $color-error;
+      font-size: 0.78125rem;
+      margin: 0;
+    }
+
+    .upload-timestamp {
+      margin-left: 0.35rem;
+      color: $text-muted;
+      font-size: 0.75rem;
+      font-weight: normal;
+    }
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius-sm;
+    border: 1px solid $btn-secondary-border;
+    background-color: $btn-secondary-bg;
+    color: $btn-secondary-text;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: $btn-secondary-hover;
+      color: $text-primary;
+      border-color: $border-strong;
+    }
+
+    &.close-btn:hover {
+      background-color: $color-error-light;
+      color: $color-error;
+      border-color: $color-error-border;
+    }
+
+    &.edit-btn:hover {
+      background-color: $surface-2;
+      color: $cbit-blue;
+      border-color: $border-strong;
+    }
+  }
+
+  .pills {
+    margin-top: 0.15rem;
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+
+    .pill {
+      padding: 0.05rem 0.35rem;
+      border-radius: 2px;
+      font-size: 0.71875rem;
+      font-weight: 500;
+      color: $text-secondary;
+      background-color: $surface-2;
+      border: 1px solid $border-color;
+    }
+  }
+}

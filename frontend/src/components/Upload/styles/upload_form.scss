@@ -1,0 +1,157 @@
+@import "../../../styles/variables";
+
+.upload-workflow-container {
+  width: 100%;
+  min-width: 0;
+  transition: outline $transition-fast;
+
+  &.drag-active {
+    outline: 2px dashed $color-accent;
+    outline-offset: 6px;
+    border-radius: $radius-md;
+  }
+
+  .selected-files-flow {
+    display: flex;
+    flex-direction: column;
+
+    .files-header-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid $border-color;
+      flex-wrap: wrap;
+
+      .files-count-label {
+        font-family: $font-heading;
+        font-size: 1rem;
+        font-weight: 600;
+        color: $text-primary;
+        letter-spacing: -0.01em;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+
+        .btn-add-more {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          height: 30px;
+          padding: 0 0.75rem;
+          background-color: $btn-secondary-bg;
+          border: 1px solid $btn-secondary-border;
+          border-radius: $radius-sm;
+          box-shadow: $shadow-sm;
+          font-size: 0.8125rem;
+          font-weight: 500;
+          color: $btn-secondary-text;
+          cursor: pointer;
+          transition: all $transition-fast;
+
+          &:hover {
+            background-color: $btn-secondary-hover;
+            color: $text-primary;
+            border-color: $border-strong;
+            box-shadow: $shadow-md;
+          }
+        }
+
+        .batch-full-notice {
+          display: inline-flex;
+          align-items: center;
+          height: 30px;
+          padding: 0 0.75rem;
+          background-color: $surface-2;
+          border: 1px solid $border-color;
+          border-radius: $radius-sm;
+          font-size: 0.75rem;
+          font-weight: 500;
+          color: $text-secondary;
+          letter-spacing: 0.01em;
+          white-space: nowrap;
+        }
+
+        .btn-clear-all {
+          background: none;
+          border: none;
+          font-size: 0.8125rem;
+          color: $text-muted;
+          cursor: pointer;
+          padding: 0.2rem 0.4rem;
+          transition: color $transition-fast;
+
+          &:hover {
+            color: $color-papaya-text;
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+
+    .selected-files-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .upload-submit-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      align-items: flex-start;
+
+      .validation-warning {
+        font-size: 0.8125rem;
+        color: $color-papaya-text;
+        background-color: $color-papaya-light;
+        border: 1px solid $color-papaya-border;
+        border-radius: $radius-sm;
+        padding: 0.4rem 0.75rem;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      .btn-submit-upload {
+        height: 42px;
+        padding: 0 1.5rem;
+        background-color: $btn-primary-bg;
+        color: $btn-primary-text;
+        border: 1px solid $btn-primary-border;
+        border-radius: $radius-sm;
+        box-shadow: $shadow-sm;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all $transition-fast;
+
+        &:hover:not(:disabled) {
+          background-color: $btn-primary-hover;
+          box-shadow: $shadow-md;
+          transform: translateY(-1px);
+        }
+
+        &:active:not(:disabled) {
+          background-color: $btn-primary-active;
+          transform: translateY(0);
+          box-shadow: $shadow-sm;
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+          box-shadow: none;
+        }
+      }
+    }
+  }
+}

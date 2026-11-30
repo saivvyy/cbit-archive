@@ -1,0 +1,64 @@
+@import "../../styles/variables";
+
+#upload-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+
+  .upload-page-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid $border-color;
+
+    .upload-page-title {
+      font-family: $font-heading;
+      font-size: 2.15rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0 0 0.5rem 0;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+
+      @media (max-width: $breakpoint-sm) {
+        font-size: 1.75rem;
+      }
+    }
+
+    .upload-page-desc {
+      font-size: 0.95rem;
+      color: $text-secondary;
+      margin: 0;
+      line-height: 1.5;
+      max-width: 620px;
+    }
+  }
+
+  .upload-layout-grid {
+    display: flex;
+    gap: 1.75rem;
+    align-items: flex-start;
+    width: 100%;
+
+    @media screen and (max-width: $breakpoint-md) {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .upload-main-area {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .upload-side-area {
+      width: 320px;
+      flex-shrink: 0;
+
+      @media screen and (max-width: $breakpoint-md) {
+        width: 100%;
+      }
+    }
+  }
+}

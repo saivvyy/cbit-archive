@@ -1,0 +1,246 @@
+// =============================================================================
+// IQPS Academic Question Paper Archive — Craft Editorial Design Tokens
+// Inspired by Craft Docs: Warm Paper Canvas, Literary Serif Headings,
+// Grounded Ink Typography, Tactile Surfaces & Intentional Archival Accents.
+// =============================================================================
+
+// --- Typography System ---
+$font-heading: 'Lora', Georgia, Cambria, 'Times New Roman', serif;
+$font-serif: $font-heading;
+$font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+$font-family: $font-body;
+
+// --- Brand & Action Colors ---
+$cbit-navy: var(--color-primary);
+$cbit-navy-hover: var(--color-primary-hover);
+$cbit-navy-active: var(--color-primary-active);
+
+$cbit-blue: var(--color-accent);
+$cbit-blue-hover: var(--color-accent-hover);
+$cbit-blue-light: var(--color-periwinkle-subtle);
+$cbit-blue-border: var(--color-periwinkle-border);
+$cbit-blue-text: var(--color-periwinkle-text);
+
+// --- Buttons ---
+$btn-primary-bg: var(--btn-primary-bg);
+$btn-primary-hover: var(--btn-primary-hover);
+$btn-primary-active: var(--btn-primary-active);
+$btn-primary-text: var(--btn-primary-text);
+$btn-primary-border: var(--btn-primary-border);
+
+$btn-secondary-bg: var(--btn-secondary-bg);
+$btn-secondary-hover: var(--btn-secondary-hover);
+$btn-secondary-border: var(--btn-secondary-border);
+$btn-secondary-text: var(--btn-secondary-text);
+
+// --- Craft Brand Pastels & Accents ---
+$color-mint: var(--color-mint);
+$color-mint-subtle: var(--color-mint-subtle);
+$color-mint-light: var(--color-mint-subtle);
+$color-mint-border: var(--color-mint-border);
+$color-mint-text: var(--color-mint-text);
+
+$color-marigold: var(--color-marigold);
+$color-marigold-subtle: var(--color-marigold-subtle);
+$color-marigold-light: var(--color-marigold-subtle);
+$color-marigold-border: var(--color-marigold-border);
+$color-marigold-text: var(--color-marigold-text);
+
+$color-periwinkle: var(--color-periwinkle);
+$color-periwinkle-subtle: var(--color-periwinkle-subtle);
+$color-periwinkle-light: var(--color-periwinkle-subtle);
+$color-periwinkle-border: var(--color-periwinkle-border);
+$color-periwinkle-text: var(--color-periwinkle-text);
+
+$color-papaya: var(--color-papaya);
+$color-papaya-subtle: var(--color-papaya-subtle);
+$color-papaya-light: var(--color-papaya-subtle);
+$color-papaya-border: var(--color-papaya-border);
+$color-papaya-text: var(--color-papaya-text);
+
+$color-accent: var(--color-accent);
+$color-accent-hover: var(--color-accent-hover);
+
+// --- Inline Code & Monospace Tokens ---
+$code-bg: var(--code-bg);
+$code-text: var(--code-text);
+$code-border: var(--code-border);
+
+// --- Course Code & Filename Distinctive Blue Highlight Tokens ---
+$course-code-bg: var(--course-code-bg);
+$course-code-text: var(--course-code-text);
+$course-code-border: var(--course-code-border);
+
+// --- Neutrals & Surfaces ---
+$bg-color: var(--color-canvas);
+$surface-1: var(--color-surface);
+$surface-2: var(--color-surface-subtle);
+$surface-3: var(--color-surface-hover);
+$surface-hover: var(--color-surface-hover);
+$surface-elevated: var(--color-surface-elevated);
+$bg-disabled: var(--color-bg-disabled);
+
+// --- Borders & Rules ---
+$border-color: var(--color-border);
+$border-light: var(--color-border-light);
+$border-strong: var(--color-border-strong);
+$border-focus: var(--color-border-focus);
+
+// --- Text Colors ---
+$fg-color: var(--color-ink);
+$fg-color-darker: var(--color-graphite);
+$fg-color-muted: var(--color-stone);
+$fg-color-disabled: var(--color-stone-light);
+$fg-inverse: var(--color-surface);
+
+$text-primary: var(--color-ink);
+$text-secondary: var(--color-graphite);
+$text-muted: var(--color-stone);
+$text-disabled: var(--color-stone-light);
+
+// --- Functional Status Colors ---
+$color-success: var(--color-mint-text);
+$color-success-light: var(--color-mint-subtle);
+$color-success-border: var(--color-mint-border);
+
+$color-error: var(--color-papaya);
+$color-error-light: var(--color-papaya-subtle);
+$color-error-border: var(--color-papaya-border);
+
+$color-warning: var(--color-marigold-text);
+$color-warning-light: var(--color-marigold-subtle);
+$color-warning-border: var(--color-marigold-border);
+
+// --- Legacy Compatibility Aliases ---
+$approved-color: var(--color-mint-text);
+$approved-color-darker: var(--color-mint-text);
+$approved-color-darkerer: var(--color-mint-text);
+$approved-surface: var(--color-mint-subtle);
+$approved-border: var(--color-mint-border);
+
+$rejected-color: var(--color-papaya);
+$rejected-color-darker: var(--color-papaya);
+$rejected-surface: var(--color-papaya-subtle);
+$rejected-border: var(--color-papaya-border);
+
+$accent-complementary: var(--color-marigold-text);
+$accent-complementary-lighter: var(--color-marigold-text);
+$accent-complementary-darker: var(--color-marigold-text);
+$accent-complementary-disabled: var(--color-border-strong);
+$warning-surface: var(--color-marigold-subtle);
+$warning-border: var(--color-marigold-border);
+
+$accent-color: var(--color-primary);
+$accent-color-lighter: var(--color-accent);
+$accent-color-darker: var(--color-primary-hover);
+$accent-color-darkerer: var(--color-primary-active);
+$accent-color-disabled: var(--color-border-strong);
+
+// --- Elevation & Shadows (Multi-layered Tactile Shadows) ---
+$shadow-xs: var(--shadow-xs);
+$shadow-sm: var(--shadow-sm);
+$shadow-md: var(--shadow-md);
+$shadow-lg: var(--shadow-lg);
+$shadow-modal: var(--shadow-modal);
+$modal-backdrop: var(--modal-backdrop);
+
+// --- Border Radii (Craft-inspired: Generous, Approachable, Tactile) ---
+$radius-xs: 4px;
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 14px;
+$radius-xl: 18px;
+$radius-pill: 9999px;
+$radius-full: 9999px;
+
+// --- Responsive Breakpoints ---
+$breakpoint-xs: 480px;
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+
+// --- Transition Timings ---
+$transition-fast: 120ms ease;
+$transition-normal: 180ms ease;
+
+// --- Custom Themed Scrollbar Mixin ---
+// Consistent, theme-aware scrollbars for internal scroll areas
+// Conforms to WebKit/Blink and standard Firefox CSS scrollbar specifications
+@mixin custom-scrollbar($size: 8px, $thumb-radius: 4px) {
+    // Firefox standard scrollbar properties
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+
+    // WebKit / Chromium / Edge
+    &::-webkit-scrollbar {
+        width: $size;
+        height: $size;
+        background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-track {
+        background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: var(--scrollbar-thumb);
+        border-radius: $thumb-radius;
+        border: 1px solid transparent;
+        background-clip: padding-box;
+        transition: background-color $transition-fast;
+
+        &:hover {
+            background-color: var(--scrollbar-thumb-hover);
+        }
+
+        &:active {
+            background-color: var(--color-stone);
+        }
+    }
+
+    &::-webkit-scrollbar-corner {
+        background-color: transparent;
+    }
+}
+
+// --- Custom Themed Scrollbar Mixin ---
+// Consistent, theme-aware scrollbars for internal scroll areas
+// Conforms to WebKit/Blink and standard Firefox CSS scrollbar specifications
+@mixin custom-scrollbar($size: 8px, $thumb-radius: 4px) {
+    // Firefox standard scrollbar properties
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+
+    // WebKit / Chromium / Edge
+    &::-webkit-scrollbar {
+        width: $size;
+        height: $size;
+        background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-track {
+        background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: var(--scrollbar-thumb);
+        border-radius: $thumb-radius;
+        border: 1px solid transparent;
+        background-clip: padding-box;
+        transition: background-color $transition-fast;
+
+        &:hover {
+            background-color: var(--scrollbar-thumb-hover);
+        }
+
+        &:active {
+            background-color: var(--color-stone);
+        }
+    }
+
+    &::-webkit-scrollbar-corner {
+        background-color: transparent;
+    }
+}

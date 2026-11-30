@@ -1,0 +1,7 @@
+course_code,course_name,regulation,semester,eligible_branches,is_open_elective,is_institution_wide
+SYN-MTC01,Synthetic Mathematics-I,R22,1,,false,true
+SYN-CSC01,Synthetic Programming Fundamentals,R22,1,CSE,false,false
+SYN-CSC02,Synthetic Data Structures,R22,2,"CSE, IT, AI&DS",false,false
+SYN-ECC01,Synthetic Signals and Networks,R22,3,"ECE, EEE",false,false
+SYN-OEC01,Synthetic Disaster Mitigation,R22,5,,true,true
+SYN-OEC02,Synthetic Quantum Computing,R22,7,"CSE, IT",true,false

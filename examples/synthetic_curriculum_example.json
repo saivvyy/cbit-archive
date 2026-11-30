@@ -1,0 +1,56 @@
+[
+  {
+    "course_code": "SYN-MTC01",
+    "course_name": "Synthetic Mathematics-I",
+    "regulation": "R22",
+    "semester": "1",
+    "eligible_branches": [],
+    "is_open_elective": false,
+    "is_institution_wide": true
+  },
+  {
+    "course_code": "SYN-CSC01",
+    "course_name": "Synthetic Programming Fundamentals",
+    "regulation": "R22",
+    "semester": "1",
+    "eligible_branches": ["CSE"],
+    "is_open_elective": false,
+    "is_institution_wide": false
+  },
+  {
+    "course_code": "SYN-CSC02",
+    "course_name": "Synthetic Data Structures",
+    "regulation": "R22",
+    "semester": "2",
+    "eligible_branches": ["CSE", "IT", "AI&DS"],
+    "is_open_elective": false,
+    "is_institution_wide": false
+  },
+  {
+    "course_code": "SYN-ECC01",
+    "course_name": "Synthetic Signals and Networks",
+    "regulation": "R22",
+    "semester": "3",
+    "eligible_branches": ["ECE", "EEE"],
+    "is_open_elective": false,
+    "is_institution_wide": false
+  },
+  {
+    "course_code": "SYN-OEC01",
+    "course_name": "Synthetic Disaster Mitigation",
+    "regulation": "R22",
+    "semester": "5",
+    "eligible_branches": [],
+    "is_open_elective": true,
+    "is_institution_wide": true
+  },
+  {
+    "course_code": "SYN-OEC02",
+    "course_name": "Synthetic Quantum Computing",
+    "regulation": "R22",
+    "semester": "7",
+    "eligible_branches": ["CSE", "IT"],
+    "is_open_elective": true,
+    "is_institution_wide": false
+  }
+]

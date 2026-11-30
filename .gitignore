@@ -1,0 +1,44 @@
+node_modules
+dist
+
+iqps.db
+.env
+
+crawler/cache
+crawler/qp/*.pdf
+qp.json
+qp.tar.gz
+
+go.work.sum
+
+frontend/public/pdf.worker.min.mjs
+*.log
+*.patch
+log
+
+# Environment files & secrets
+.env.*
+!.env.template
+!.env.example
+!frontend/.env.development
+!frontend/.env.production
+
+# Local PDF storage & uploaded files
+backend/storage/
+storage/
+
+# Local databases & dumps
+*.sqlite*
+*.dump
+*.bak
+
+# Python virtual environments
+.venv/
+venv/
+
+# Scratch, temporary verification artifacts, and OS files
+scratch/
+frontend/tests/*.png
+frontend/tests/verified_downloaded_paper.pdf
+Thumbs.db
+.DS_Store

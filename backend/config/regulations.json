@@ -1,0 +1,38 @@
+[
+  {
+    "code": "R22",
+    "name": "CBIT Autonomous Academic Regulation 2022",
+    "effective_year": 2022,
+    "aliases": ["2022", "REG-22"]
+  },
+  {
+    "code": "R22A",
+    "name": "CBIT Autonomous Academic Regulation 2022-A",
+    "effective_year": 2022,
+    "aliases": ["REG-22A"]
+  },
+  {
+    "code": "R20",
+    "name": "CBIT Autonomous Academic Regulation 2020",
+    "effective_year": 2020,
+    "aliases": ["2020", "REG-20"]
+  },
+  {
+    "code": "R18",
+    "name": "CBIT Autonomous Academic Regulation 2018",
+    "effective_year": 2018,
+    "aliases": ["2018", "REG-18"]
+  },
+  {
+    "code": "R16",
+    "name": "CBIT Autonomous Academic Regulation 2016",
+    "effective_year": 2016,
+    "aliases": ["2016", "REG-16"]
+  },
+  {
+    "code": "R13",
+    "name": "CBIT Autonomous Academic Regulation 2013",
+    "effective_year": 2013,
+    "aliases": ["2013", "REG-13"]
+  }
+]

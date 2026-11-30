@@ -1,0 +1,450 @@
+@import "variables";
+@import "reset";
+
+// --- Google Fonts: Lora (Editorial Headings) + Inter (UI/Body) + JetBrains Mono (Codes) ---
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap");
+
+// =============================================================================
+// CSS THEME VARIABLES ROOT (CRAFT EDITORIAL LIGHT & DARK THEMES)
+// =============================================================================
+
+:root {
+	// Ground Canvas & Primary Surfaces (Warm Ivory / Paper)
+	--color-canvas: #faf6f0;
+	--color-surface: #ffffff;
+	--color-surface-subtle: #f3ede2;
+	--color-surface-hover: #ebe4d6;
+	--color-surface-elevated: #ffffff;
+	--color-bg-disabled: #f0ebe2;
+
+	// Ink Typography (Deep, Literary Warm Black)
+	--color-ink: #121314;
+	--color-graphite: #3d3b38;
+	--color-stone: #7a756f;
+	--color-stone-light: #aaa49c;
+
+	// Borders & Dividers (Warm Ash)
+	--color-border: #e6ded2;
+	--color-border-light: #f0eae0;
+	--color-border-strong: #d2c7b5;
+	--color-border-focus: #121314;
+
+	// Primary Brand Anchor (Dark Ink / Forest Grounded)
+	--color-primary: #121314;
+	--color-primary-hover: #26282b;
+	--color-primary-active: #050505;
+
+	// Primary Action Button (Tactile Ink Stamp)
+	--btn-primary-bg: #121314;
+	--btn-primary-text: #faf6f0;
+	--btn-primary-hover: #2b2e33;
+	--btn-primary-active: #000000;
+	--btn-primary-border: transparent;
+
+	// Secondary Action Button
+	--btn-secondary-bg: #ffffff;
+	--btn-secondary-text: #121314;
+	--btn-secondary-hover: #f3ede2;
+	--btn-secondary-border: #e6ded2;
+
+	// Craft Brand Pastels & Accents (Used Selectively)
+	--color-mint: #9bd8a9;
+	--color-mint-subtle: #edf7f0;
+	--color-mint-border: #b8e6c3;
+	--color-mint-text: #1b5e32;
+
+	--color-marigold: #fde99b;
+	--color-marigold-subtle: #fef9e7;
+	--color-marigold-border: #f7dba0;
+	--color-marigold-text: #785a08;
+
+	--color-periwinkle: #b8caf5;
+	--color-periwinkle-subtle: #f0f4fd;
+	--color-periwinkle-border: #c8d7f7;
+	--color-periwinkle-text: #24428a;
+
+	--color-papaya: #e25529;
+	--color-papaya-subtle: #fdf2ee;
+	--color-papaya-border: #f5bdaf;
+	--color-papaya-text: #b8360e;
+
+	--color-accent: #24428a;
+	--color-accent-hover: #172d61;
+
+	// Inline Code & Monospace Badges (Warm Archival Neutral)
+	--code-bg: #ece5d8;
+	--code-text: #222325;
+	--code-border: #ded5c6;
+
+	// Course Code & Filename Distinctive Blue Highlight (Light Theme)
+	--course-code-bg: #e1edfd;
+	--course-code-text: #143d78;
+	--course-code-border: #b8d4fa;
+
+	// Text Selection
+	--selection-bg: #c8d7f7;
+	--selection-text: #121314;
+
+	// Multi-layered Tactile Shadows
+	--shadow-xs: 0 1px 2px rgba(18, 19, 20, 0.04);
+	--shadow-sm: 0 1px 3px rgba(18, 19, 20, 0.06), 0 1px 2px -1px rgba(18, 19, 20, 0.04);
+	--shadow-md: 0 4px 12px rgba(18, 19, 20, 0.06), 0 2px 4px -1px rgba(18, 19, 20, 0.03);
+	--shadow-lg: 0 12px 24px -4px rgba(18, 19, 20, 0.08), 0 4px 8px -2px rgba(18, 19, 20, 0.04);
+	--shadow-modal: 0 24px 48px -8px rgba(18, 19, 20, 0.16), 0 8px 16px -4px rgba(18, 19, 20, 0.08);
+	--modal-backdrop: rgba(18, 19, 20, 0.45);
+
+	// Focus rings
+	--focus-ring: 0 0 0 2px rgba(18, 19, 20, 0.18);
+	--focus-ring-navy: 0 0 0 2px rgba(18, 19, 20, 0.18);
+
+	// Scrollbar
+	--scrollbar-track: #f3ede2;
+	--scrollbar-thumb: #d2c7b5;
+	--scrollbar-thumb-hover: #aaa49c;
+}
+
+[data-theme="dark"] {
+	// Ground Canvas & Primary Surfaces (Deep Archival Ink / Charcoal)
+	--color-canvas: #111215;
+	--color-surface: #181a1f;
+	--color-surface-subtle: #21242b;
+	--color-surface-hover: #292d37;
+	--color-surface-elevated: #1e2128;
+	--color-bg-disabled: #18191f;
+
+	// Typography (Warm Ivory / Parchment on Dark)
+	--color-ink: #f5f0e6;
+	--color-graphite: #c8c2b7;
+	--color-stone: #918b82;
+	--color-stone-light: #615c54;
+
+	// Borders & Dividers
+	--color-border: #2c303a;
+	--color-border-light: #21242c;
+	--color-border-strong: #404552;
+	--color-border-focus: #f5f0e6;
+
+	// Primary Brand Anchor
+	--color-primary: #f5f0e6;
+	--color-primary-hover: #ffffff;
+	--color-primary-active: #e2ded6;
+
+	// Primary Action Button (Warm Ivory on Dark Ground)
+	--btn-primary-bg: #f5f0e6;
+	--btn-primary-text: #111215;
+	--btn-primary-hover: #ffffff;
+	--btn-primary-active: #dfd9ce;
+	--btn-primary-border: transparent;
+
+	// Secondary Action Button
+	--btn-secondary-bg: #21242b;
+	--btn-secondary-text: #f5f0e6;
+	--btn-secondary-hover: #292d37;
+	--btn-secondary-border: #2c303a;
+
+	// Craft Brand Pastels & Accents in Dark Mode
+	--color-mint: #74c486;
+	--color-mint-subtle: #132a1c;
+	--color-mint-border: #1e452c;
+	--color-mint-text: #8de29f;
+
+	--color-marigold: #f0d56b;
+	--color-marigold-subtle: #2e260c;
+	--color-marigold-border: #4d4013;
+	--color-marigold-text: #fae489;
+
+	--color-periwinkle: #9cb5f0;
+	--color-periwinkle-subtle: #17243d;
+	--color-periwinkle-border: #243962;
+	--color-periwinkle-text: #b6ccfa;
+
+	--color-papaya: #ea6b45;
+	--color-papaya-subtle: #3a1610;
+	--color-papaya-border: #5a241b;
+	--color-papaya-text: #fca085;
+
+	--color-accent: #9cb5f0;
+	--color-accent-hover: #b6ccfa;
+
+	// Inline Code & Monospace Badges (Deep Charcoal Neutral)
+	--code-bg: #21242b;
+	--code-text: #f0ebe1;
+	--code-border: #353945;
+
+	// Course Code & Filename Distinctive Blue Highlight (Dark Theme)
+	--course-code-bg: #17325c;
+	--course-code-text: #ffffff;
+	--course-code-border: #294d87;
+
+	// Text Selection
+	--selection-bg: #293d66;
+	--selection-text: #f5f0e6;
+
+	// Shadows
+	--shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+	--shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.45);
+	--shadow-md: 0 6px 16px rgba(0, 0, 0, 0.5);
+	--shadow-lg: 0 14px 28px -4px rgba(0, 0, 0, 0.6);
+	--shadow-modal: 0 24px 48px -8px rgba(0, 0, 0, 0.85);
+	--modal-backdrop: rgba(0, 0, 0, 0.7);
+
+	// Focus rings
+	--focus-ring: 0 0 0 2px rgba(245, 240, 230, 0.25);
+	--focus-ring-navy: 0 0 0 2px rgba(245, 240, 230, 0.25);
+
+	// Scrollbar
+	--scrollbar-track: #111215;
+	--scrollbar-thumb: #2e323d;
+	--scrollbar-thumb-hover: #404552;
+}
+
+// =============================================================================
+// GLOBAL BASELINE STYLES
+// =============================================================================
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	font-size: 15px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: $font-body;
+	color: $text-primary;
+	background-color: $bg-color;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	scrollbar-gutter: stable;
+	scrollbar-width: thin;
+	scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+	transition: background-color $transition-fast, color $transition-fast;
+
+	&::-webkit-scrollbar-track {
+		background-color: var(--scrollbar-track);
+	}
+
+	&::-webkit-scrollbar {
+		width: 8px;
+		height: 8px;
+		background-color: var(--scrollbar-track);
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background-color: var(--scrollbar-thumb);
+		border-radius: $radius-sm;
+
+		&:hover {
+			background-color: var(--scrollbar-thumb-hover);
+		}
+	}
+}
+
+#root {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	width: 100%;
+}
+
+// --- App Shell & Functional Layout ---
+.app-layout {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	width: 100%;
+	background-color: $bg-color;
+}
+
+.app-main {
+	flex: 1 0 auto;
+	width: 100%;
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 2rem 1.25rem 4rem 1.25rem;
+
+	@media (max-width: $breakpoint-md) {
+		padding: 1.25rem 1rem 3rem 1rem;
+	}
+}
+
+// --- Typography Scale (Serif Headlines + Functional Sans UI) ---
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: $font-heading;
+	color: $text-primary;
+	margin-top: 0;
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	line-height: 1.2;
+}
+
+h1 {
+	font-size: 1.85rem;
+}
+
+h2 {
+	font-size: 1.45rem;
+}
+
+h3 {
+	font-size: 1.2rem;
+}
+
+h4 {
+	font-size: 1.05rem;
+}
+
+p {
+	margin-top: 0;
+	margin-bottom: 0.75rem;
+	color: $text-secondary;
+}
+
+a {
+	color: $text-primary;
+	text-decoration: none;
+	transition: color $transition-fast;
+
+	&:hover {
+		color: $cbit-blue;
+		text-decoration: underline;
+	}
+}
+
+// Interactive controls never have text underline on hover
+button,
+.btn,
+.icon-btn,
+.nav-link,
+.mobile-nav-link,
+.btn-view-pdf,
+.btn-share,
+.header-brand {
+	text-decoration: none !important;
+}
+
+// --- Form Controls Baselines ---
+input[type="text"],
+input[type="number"],
+input[type="search"],
+select,
+.select {
+	height: 40px;
+	width: 100%;
+	padding: 0 12px;
+	border: 1px solid $border-color;
+	border-radius: $radius-sm;
+	background-color: $surface-1;
+	color: $text-primary;
+	font-family: $font-body;
+	font-size: 0.875rem;
+	outline: none;
+	transition: border-color $transition-fast, box-shadow $transition-fast, background-color $transition-fast;
+
+	&::placeholder {
+		color: $text-muted;
+	}
+
+	&:hover:not(:disabled) {
+		border-color: $border-strong;
+	}
+
+	&:focus {
+		border-color: $border-focus;
+		box-shadow: var(--focus-ring);
+	}
+
+	&:disabled {
+		background-color: $bg-disabled;
+		color: $text-disabled;
+		cursor: not-allowed;
+	}
+}
+
+button {
+	font-family: $font-body;
+	font-size: 0.875rem;
+	font-weight: 500;
+	cursor: pointer;
+	border: none;
+	outline: none;
+	transition: all $transition-fast;
+
+	&:focus-visible {
+		box-shadow: var(--focus-ring);
+	}
+}
+
+.icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+}
+
+// Clean functional toast
+.toast {
+	background-color: $surface-1 !important;
+	color: $text-primary !important;
+	border: 1px solid $border-color !important;
+	box-shadow: $shadow-md !important;
+	border-radius: $radius-sm !important;
+	font-family: $font-body !important;
+	font-size: 0.84375rem !important;
+	font-weight: 500 !important;
+	padding: 10px 16px !important;
+}
+
+// Text Selection
+::selection {
+	background-color: var(--selection-bg);
+	color: var(--selection-text);
+}
+
+// Generic Monospace Inline Code
+code,
+kbd,
+samp {
+	font-family: $font-mono;
+	font-size: 0.8125em;
+	color: var(--code-text);
+	background-color: var(--code-bg);
+	border: 1px solid var(--code-border);
+	border-radius: $radius-xs;
+	padding: 0.12rem 0.4rem;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+}
+
+// Distinctive Blue Course Code & Filename Chips
+.mono-code,
+.course-code-pill,
+.course-code-tag {
+	font-family: $font-mono;
+	color: var(--course-code-text);
+	background-color: var(--course-code-bg);
+	border: 1px solid var(--course-code-border);
+	border-radius: $radius-xs;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+}
+
+@media only screen and (max-width: 768px) {
+	html {
+		font-size: 14px;
+	}
+}

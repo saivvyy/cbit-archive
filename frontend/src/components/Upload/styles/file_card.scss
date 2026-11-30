@@ -1,0 +1,265 @@
+@import "../../../styles/variables";
+
+.file-row-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem;
+  background-color: $surface-1;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+    box-shadow: $shadow-md;
+  }
+
+  &.has-error {
+    border-color: $color-papaya-border;
+    background-color: $color-papaya-light;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .file-row-icon {
+    font-size: 1.35rem;
+    color: $color-papaya-text;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .file-row-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    .file-primary-line {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem 0.65rem;
+      flex-wrap: wrap;
+      min-width: 0;
+
+      .file-name {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: $text-primary;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        line-height: 1.35;
+        min-width: 0;
+      }
+
+      .file-size {
+        font-size: 0.75rem;
+        color: $text-muted;
+        font-family: $font-mono;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .error-flag {
+        font-size: 0.6875rem;
+        font-weight: 600;
+        background-color: $color-papaya-light;
+        color: $color-papaya-text;
+        border: 1px solid $color-papaya-border;
+        padding: 0.1rem 0.45rem;
+        border-radius: $radius-xs;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+
+    .file-metadata-line {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem 0.5rem;
+      font-size: 0.8125rem;
+      flex-wrap: wrap;
+      min-width: 0;
+      width: 100%;
+
+      .course-code-pill {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        font-family: $font-mono;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: $course-code-text;
+        background-color: $course-code-bg;
+        border: 1px solid $course-code-border;
+        padding: 0 0.45rem;
+        border-radius: $radius-xs;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-sizing: border-box;
+
+        &.missing {
+          opacity: 0.75;
+          font-style: italic;
+        }
+      }
+
+      .metadata-undetected {
+        font-size: 0.78125rem;
+        color: $text-muted;
+        font-style: italic;
+        letter-spacing: 0.01em;
+      }
+
+      .course-name {
+        color: $text-secondary;
+        font-weight: 500;
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+
+      .meta-badges {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+        min-width: 0;
+        max-width: 100%;
+
+        .meta-badge {
+          display: inline-flex;
+          align-items: center;
+          height: 22px;
+          font-size: 0.6875rem;
+          font-weight: 500;
+          line-height: 1.2;
+          color: $text-secondary;
+          background-color: $surface-2;
+          border: 1px solid $border-color;
+          padding: 0 0.45rem;
+          border-radius: $radius-xs;
+          white-space: nowrap;
+          flex-shrink: 0;
+          box-sizing: border-box;
+
+          &.meta-badge--truncate {
+            display: inline-block;
+            max-width: clamp(120px, 26vw, 220px);
+            line-height: 20px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            vertical-align: middle;
+            flex-shrink: 1;
+
+            @media (max-width: $breakpoint-sm) {
+              max-width: 100%;
+            }
+          }
+        }
+
+        .uncertain-review-tag {
+          display: inline-flex;
+          align-items: center;
+          height: 22px;
+          font-size: 0.6875rem;
+          font-weight: 600;
+          line-height: 1.2;
+          background-color: rgba(234, 88, 12, 0.12);
+          color: #c2410c;
+          border: 1px solid rgba(234, 88, 12, 0.28);
+          padding: 0 0.45rem;
+          border-radius: $radius-xs;
+          white-space: nowrap;
+          flex-shrink: 0;
+          box-sizing: border-box;
+        }
+      }
+    }
+
+    .file-processing-line {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78125rem;
+      color: $text-muted;
+    }
+  }
+
+  .file-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+
+    @media (max-width: $breakpoint-sm) {
+      width: 100%;
+      justify-content: flex-end;
+      border-top: 1px solid $border-color;
+      padding-top: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .btn-edit-details {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      height: 30px;
+      padding: 0 0.65rem;
+      background-color: $btn-secondary-bg;
+      border: 1px solid $btn-secondary-border;
+      border-radius: $radius-sm;
+      box-shadow: $shadow-sm;
+      font-size: 0.78125rem;
+      font-weight: 500;
+      color: $btn-secondary-text;
+      cursor: pointer;
+      transition: all $transition-fast;
+
+      &:hover:not(:disabled) {
+        background-color: $btn-secondary-hover;
+        color: $text-primary;
+        border-color: $border-strong;
+        box-shadow: $shadow-md;
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+    }
+
+    .btn-remove-file {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-radius: $radius-sm;
+      color: $text-muted;
+      cursor: pointer;
+      font-size: 0.8125rem;
+      transition: all $transition-fast;
+
+      &:hover:not(:disabled) {
+        color: $color-papaya-text;
+        background-color: $color-papaya-light;
+        border-color: $color-papaya-border;
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

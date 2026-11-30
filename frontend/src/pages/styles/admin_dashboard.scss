@@ -1,0 +1,506 @@
+@import "../../styles/variables";
+
+.delete-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  p {
+    margin: 0;
+  }
+
+  button {
+    padding: 0.25rem 0.5rem;
+    border-radius: $radius-sm;
+    border: none;
+    display: inline-flex;
+    gap: 0.25rem;
+    align-items: center;
+    font-size: 0.78125rem;
+    font-weight: 600;
+    color: $btn-primary-text;
+    background-color: $btn-primary-bg;
+    cursor: pointer;
+    transition: background-color $transition-fast;
+
+    &:hover {
+      background-color: $btn-primary-hover;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Admin Layout & Dashboard Container
+// -----------------------------------------------------------------------------
+#admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+
+  .dashboard-container {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+
+    @media (max-width: $breakpoint-md) {
+      flex-direction: column;
+    }
+
+    .side-panel {
+      width: 240px;
+      flex-shrink: 0;
+      background-color: $surface-1;
+      border: 1px solid $border-color;
+      border-radius: $radius-sm;
+      padding: 1rem;
+      transition: background-color $transition-fast, border-color $transition-fast;
+
+      @media (max-width: $breakpoint-md) {
+        width: 100%;
+      }
+
+      p {
+        margin: 0 0 0.5rem;
+        font-size: 0.875rem;
+        color: $text-secondary;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        b {
+          color: $text-primary;
+        }
+      }
+    }
+
+    .papers-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Admin Authentication & Login Screen
+// -----------------------------------------------------------------------------
+.admin-auth-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.admin-login-card {
+  background-color: $surface-1;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin-top: 1rem;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  &.oauth-card {
+    padding: 2.75rem 2.25rem;
+  }
+
+  .admin-login-icon-badge {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: $surface-2;
+    border: 1px solid $border-color;
+    color: $color-accent;
+    font-size: 1.25rem;
+
+    .admin-brand-emblem-img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+    }
+  }
+
+  .admin-login-heading {
+    font-family: $font-heading;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .admin-login-description {
+    font-family: $font-body;
+    font-size: 0.9375rem;
+    color: $text-secondary;
+    line-height: 1.55;
+    margin: 0 auto 1.75rem;
+    max-width: 480px;
+  }
+
+  .admin-login-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .admin-login-note {
+    font-size: 0.8125rem;
+    color: $text-muted;
+  }
+
+  .admin-login-footer {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid $border-light;
+  }
+
+  .admin-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.875rem;
+    color: $text-muted;
+    text-decoration: none;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $text-primary;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Buttons
+// -----------------------------------------------------------------------------
+.admin-github-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  max-width: 360px;
+  padding: 0.75rem 1.25rem;
+  font-family: $font-body;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border-radius: $radius-sm;
+  background-color: $btn-primary-bg;
+  color: $btn-primary-text;
+  border: 1px solid $btn-primary-border;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color $transition-fast, border-color $transition-fast, transform $transition-fast;
+
+  .btn-icon {
+    font-size: 1.125rem;
+  }
+
+  &:hover:not(.disabled) {
+    background-color: $btn-primary-hover;
+    text-decoration: none;
+  }
+
+  &.disabled,
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.admin-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.125rem;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  background-color: $surface-2;
+  color: $text-primary;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  &:hover {
+    background-color: $surface-hover;
+    border-color: $border-strong;
+    text-decoration: none;
+  }
+}
+
+.admin-retry-btn {
+  @extend .admin-outline-btn;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  padding: 0.5rem 1rem;
+}
+
+// -----------------------------------------------------------------------------
+// Unconfigured OAuth Alert
+// -----------------------------------------------------------------------------
+.admin-oauth-unconfigured {
+  background-color: $surface-2;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+
+  .admin-oauth-alert-badge {
+    display: inline-block;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: $color-marigold-text;
+    background-color: $color-marigold-subtle;
+    border: 1px solid $color-marigold-border;
+    border-radius: 3px;
+    padding: 0.15rem 0.45rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .admin-oauth-alert-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 0.35rem;
+  }
+
+  .admin-oauth-alert-text {
+    font-size: 0.84375rem;
+    color: $text-secondary;
+    line-height: 1.45;
+    margin: 0 0 0.5rem;
+
+    code {
+      font-family: $font-mono;
+      background-color: $code-bg;
+      color: $code-text;
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      font-size: 0.78125rem;
+    }
+  }
+
+  .admin-oauth-alert-subtext {
+    font-size: 0.8125rem;
+    color: $text-muted;
+    line-height: 1.45;
+    margin: 0 0 1rem;
+
+    code {
+      font-family: $font-mono;
+      background-color: $code-bg;
+      color: $code-text;
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      font-size: 0.78125rem;
+    }
+  }
+
+  .admin-github-btn {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Large Spinner & Status Screen
+// -----------------------------------------------------------------------------
+.admin-spinner-large {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border: 3px solid $border-color;
+  border-top-color: $color-accent;
+  border-radius: 50%;
+  animation: admin-spin 0.75s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes admin-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.admin-status-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 320px;
+  padding: 2rem 1rem;
+
+  .admin-status-card {
+    text-align: center;
+    max-width: 420px;
+
+    .admin-status-title {
+      font-family: $font-heading;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0 0 0.5rem;
+    }
+
+    .admin-status-desc {
+      font-size: 0.875rem;
+      color: $text-muted;
+      margin: 0;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// OAuth Callback Specific States
+// -----------------------------------------------------------------------------
+.oauth-status-block {
+  text-align: center;
+
+  .oauth-status-icon {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+
+    &.success {
+      color: $color-mint;
+    }
+
+    &.warning {
+      color: $color-marigold;
+    }
+
+    &.error {
+      color: $color-papaya;
+    }
+  }
+
+  .oauth-error-callout {
+    background-color: $surface-2;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
+    padding: 1.125rem;
+    margin: 1.25rem 0 1.5rem;
+    text-align: left;
+
+    .error-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin: 0 0 0.35rem;
+    }
+
+    .error-body {
+      font-size: 0.84375rem;
+      color: $color-papaya-text;
+      margin: 0 0 0.5rem;
+      font-weight: 500;
+    }
+
+    .error-hint {
+      font-size: 0.8125rem;
+      color: $text-muted;
+      margin: 0;
+      line-height: 1.45;
+
+      code {
+        font-family: $font-mono;
+        background-color: $code-bg;
+        color: $code-text;
+        padding: 0.1rem 0.35rem;
+        border-radius: 3px;
+        font-size: 0.78125rem;
+      }
+    }
+  }
+
+  .oauth-button-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: 1rem;
+
+    .admin-github-btn,
+    .admin-outline-btn {
+      width: 100%;
+      max-width: 340px;
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Moderation Queue Feedback Cards
+// -----------------------------------------------------------------------------
+.admin-loading-card,
+.admin-queue-empty-card,
+.admin-queue-error-card {
+  background-color: $surface-1;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  padding: 3rem 2rem;
+  text-align: center;
+  width: 100%;
+
+  .admin-card-icon {
+    font-size: 2.25rem;
+    margin-bottom: 0.875rem;
+
+    &.empty {
+      color: $text-muted;
+    }
+
+    &.error {
+      color: $color-papaya;
+    }
+  }
+
+  .admin-card-heading {
+    font-family: $font-heading;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 0.5rem;
+  }
+
+  .admin-card-desc {
+    font-size: 0.875rem;
+    color: $text-secondary;
+    line-height: 1.5;
+    max-width: 440px;
+    margin: 0 auto 1.25rem;
+  }
+
+  .admin-loading-title {
+    font-family: $font-heading;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0 0 0.35rem;
+  }
+
+  .admin-loading-sub {
+    font-size: 0.84375rem;
+    color: $text-muted;
+    margin: 0;
+  }
+}

@@ -1,0 +1,224 @@
+@import "../../styles/variables";
+
+.filter-dropdown-container,
+.dept-dropdown-container {
+  position: relative;
+  width: 100%;
+}
+
+.filter-dropdown-trigger,
+.dept-dropdown-trigger {
+  width: 100%;
+  height: 38px;
+  padding: 0 0.75rem;
+  background-color: $surface-1;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
+  color: $text-primary;
+  font-family: $font-body;
+  font-size: 0.84375rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  cursor: pointer;
+  box-shadow: $shadow-sm;
+  outline: none;
+  transition: border-color $transition-fast, background-color $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    border-color: $border-strong;
+  }
+
+  &:focus-visible,
+  &.open {
+    border-color: $border-focus;
+    box-shadow: var(--focus-ring);
+  }
+
+  .trigger-content {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    min-width: 0;
+    flex: 1;
+
+    .trigger-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: $text-primary;
+      font-size: 0.84375rem;
+      text-align: left;
+    }
+  }
+
+  .trigger-chevron {
+    color: $text-muted;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    transition: transform 180ms ease, color $transition-fast;
+
+    &.open {
+      transform: rotate(180deg);
+      color: $text-primary;
+    }
+  }
+}
+
+.filter-dropdown-menu,
+.dept-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: min(460px, 92vw);
+  max-height: 340px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: $surface-elevated;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  box-shadow: $shadow-modal;
+  padding: 4px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  animation: filterDropdownFade 140ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.align-right {
+    left: auto;
+    right: 0;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    width: 100%;
+    max-width: 100%;
+    left: 0 !important;
+    right: 0 !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+  }
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: $radius-xs;
+  }
+
+  .filter-option-item,
+  .dept-option-item {
+    width: 100%;
+    padding: 0.45rem 0.65rem;
+    border: none;
+    background: transparent;
+    border-radius: calc(#{$radius-sm} - 2px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color $transition-fast, color $transition-fast;
+
+    .filter-option-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex: 1;
+      min-width: 0;
+
+      .filter-option-name,
+      .dept-option-name {
+        font-size: 0.8125rem;
+        color: $text-secondary;
+        font-weight: 400;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .filter-option-code {
+        font-family: $font-mono;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 0.125rem 0.375rem;
+        border-radius: $radius-xs;
+        background-color: $code-bg;
+        color: $code-text;
+        border: 1px solid $code-border;
+        flex-shrink: 0;
+        transition: color $transition-fast, background-color $transition-fast, border-color $transition-fast;
+      }
+    }
+
+    .filter-check-icon,
+    .dept-check-icon {
+      font-size: 0.75rem;
+      color: $text-primary;
+      flex-shrink: 0;
+    }
+
+    &:hover,
+    &.highlighted {
+      background-color: $surface-hover;
+
+      .filter-option-content {
+        .filter-option-name,
+        .dept-option-name {
+          color: $text-primary;
+        }
+
+        .filter-option-code {
+          background-color: $color-periwinkle-subtle;
+          color: $color-periwinkle-text;
+          border-color: $color-periwinkle-border;
+        }
+      }
+    }
+
+    &.selected {
+      background-color: $surface-2;
+
+      .filter-option-content {
+        .filter-option-name,
+        .dept-option-name {
+          color: $text-primary;
+          font-weight: 600;
+        }
+
+        .filter-option-code {
+          background-color: $course-code-bg;
+          color: $course-code-text;
+          border-color: $course-code-border;
+          font-weight: 700;
+        }
+      }
+
+      .filter-check-icon,
+      .dept-check-icon {
+        color: $text-primary;
+      }
+    }
+  }
+}
+
+@keyframes filterDropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
