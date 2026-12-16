@@ -30,6 +30,21 @@ async fn spawn_mock_storage(
     fail_uploads: Arc<std::sync::atomic::AtomicBool>,
     expected_secret: &'static str,
 ) -> (String, tokio::task::JoinHandle<()>) {
+    spawn_mock_storage_with_controls(
+        store,
+        fail_uploads,
+        Arc::new(std::sync::atomic::AtomicBool::new(false)),
+        expected_secret,
+    )
+    .await
+}
+
+async fn spawn_mock_storage_with_controls(
+    store: Arc<Mutex<HashMap<String, Vec<u8>>>>,
+    fail_uploads: Arc<std::sync::atomic::AtomicBool>,
+    fail_deletes: Arc<std::sync::atomic::AtomicBool>,
+    expected_secret: &'static str,
+) -> (String, tokio::task::JoinHandle<()>) {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let port = listener.local_addr().unwrap().port();
     let base_url = format!("http://127.0.0.1:{}", port);
@@ -37,6 +52,7 @@ async fn spawn_mock_storage(
     let app = Router::new().fallback(move |req: Request| {
         let store = store.clone();
         let fail_uploads = fail_uploads.clone();
+        let fail_deletes = fail_deletes.clone();
         async move {
             let auth = req
                 .headers()
@@ -105,6 +121,13 @@ async fn spawn_mock_storage(
             }
 
             if method == axum::http::Method::DELETE && path == "/storage/v1/object/question-papers" {
+                if fail_deletes.load(std::sync::atomic::Ordering::SeqCst) {
+                    return (
+                        StatusCode::INTERNAL_SERVER_ERROR,
+                        json!({ "error": "Simulated storage delete failure" }).to_string(),
+                    )
+                        .into_response();
+                }
                 let body = to_bytes(req.into_body(), usize::MAX).await.unwrap();
                 let parsed: Value = serde_json::from_slice(&body).unwrap_or_default();
                 if let Some(prefixes) = parsed["prefixes"].as_array() {
@@ -116,6 +139,32 @@ async fn spawn_mock_storage(
                     }
                 }
                 return (StatusCode::OK, json!([]).to_string()).into_response();
+            }
+
+            if method == axum::http::Method::POST && path == "/storage/v1/object/list/question-papers" {
+                let body = to_bytes(req.into_body(), usize::MAX).await.unwrap();
+                let parsed: Value = serde_json::from_slice(&body).unwrap_or_default();
+                let prefix = parsed["prefix"].as_str().unwrap_or("").trim_matches('/');
+                let prefix_with_slash = if prefix.is_empty() {
+                    String::new()
+                } else {
+                    format!("{}/", prefix)
+                };
+                let guard = store.lock().await;
+                let mut seen_folders = std::collections::HashSet::new();
+                let mut entries: Vec<Value> = Vec::new();
+                for k in guard.keys() {
+                    if let Some(rest) = k.strip_prefix(&prefix_with_slash) {
+                        if let Some((folder, _)) = rest.split_once('/') {
+                            if seen_folders.insert(folder.to_string()) {
+                                entries.push(json!({ "name": folder, "id": null }));
+                            }
+                        } else if !rest.is_empty() {
+                            entries.push(json!({ "name": rest, "id": k }));
+                        }
+                    }
+                }
+                return (StatusCode::OK, serde_json::to_string(&entries).unwrap()).into_response();
             }
 
             (StatusCode::NOT_FOUND, "Unknown storage route").into_response()
@@ -413,4 +462,338 @@ async fn test_end_to_end_upload_retrieve_cleanup_and_shared_delete_with_supabase
         .await
         .unwrap();
     assert_eq!(remaining, 0);
+}
+
+#[tokio::test]
+async fn test_admin_queue_delete_cleans_up_supabase_storage_and_handles_shared_and_failure_cases() {
+    let Some(pool) = connect_local_test_pg().await else {
+        println!("Skipping DB-backed Admin delete storage test: no local PostgreSQL running");
+        return;
+    };
+    migrations::run_migrations(&pool).await.unwrap();
+
+    let tmp = tempdir().unwrap();
+    let storage_root = tmp.path();
+    std::fs::create_dir_all(storage_root.join("iqps/uploaded")).unwrap();
+    std::fs::create_dir_all(storage_root.join("peqp/qp")).unwrap();
+
+    let mut env_vars = EnvVars::for_test("5432", storage_root).unwrap();
+    env_vars.cors_allowed_origins = "*".to_string();
+
+    let store = Arc::new(Mutex::new(HashMap::new()));
+    let fail_uploads = Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let fail_deletes = Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let secret = "sb_secret_admin_delete_test_key";
+    let (mock_url, _server) = spawn_mock_storage_with_controls(
+        store.clone(),
+        fail_uploads.clone(),
+        fail_deletes.clone(),
+        secret,
+    )
+    .await;
+
+    let storage_client = Arc::new(SupabaseStorageClient::new(SupabaseStorageConfig::new(
+        mock_url,
+        secret,
+        "question-papers",
+    )));
+
+    let db = db::Database::from_pool(pool.clone());
+    let vision = Arc::new(VisionProviderManager::new(VisionSystemConfig::default()));
+    let jwt = auth::generate_token("admin-delete-tester", &env_vars)
+        .await
+        .unwrap();
+    let router = get_router_with_storage(env_vars, db, vision, Some(storage_client));
+
+    let unique_code = "22ADM99";
+    let key_unshared = "papers/91001/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.pdf";
+    let key_unrelated = "papers/91002/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.pdf";
+    let key_shared = "papers/91003/cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.pdf";
+    let key_orphan = "papers/99999/dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.pdf";
+
+    {
+        let mut guard = store.lock().await;
+        guard.insert(key_unshared.to_string(), b"%PDF-1.4 unshared".to_vec());
+        guard.insert(key_unrelated.to_string(), b"%PDF-1.4 unrelated".to_vec());
+        guard.insert(key_shared.to_string(), b"%PDF-1.4 shared".to_vec());
+        guard.insert(key_orphan.to_string(), b"%PDF-1.4 orphan".to_vec());
+    }
+
+    // Insert 4 DB records: 1 unshared, 1 unrelated, 2 active sharing key_shared
+    let id_unshared: i32 = sqlx::query_scalar(
+        "INSERT INTO iqps (course_code, course_name, branch, regulation, year, academic_year, exam, semester, note, filelink, from_library, approve_status, file_hash) VALUES ($1, 'Admin Unshared', 'CSE', 'R22', 2026, '2025-2026', 'see', '4', '', $2, false, false, 'h1') RETURNING id",
+    )
+    .bind(unique_code)
+    .bind(key_unshared)
+    .fetch_one(&pool)
+    .await
+    .unwrap();
+
+    let id_unrelated: i32 = sqlx::query_scalar(
+        "INSERT INTO iqps (course_code, course_name, branch, regulation, year, academic_year, exam, semester, note, filelink, from_library, approve_status, file_hash) VALUES ($1, 'Admin Unrelated', 'CSE', 'R22', 2026, '2025-2026', 'see', '4', '', $2, false, false, 'h2') RETURNING id",
+    )
+    .bind(unique_code)
+    .bind(key_unrelated)
+    .fetch_one(&pool)
+    .await
+    .unwrap();
+
+    let id_shared_1: i32 = sqlx::query_scalar(
+        "INSERT INTO iqps (course_code, course_name, branch, regulation, year, academic_year, exam, semester, note, filelink, from_library, approve_status, file_hash) VALUES ($1, 'Shared 1', 'CSE', 'R22', 2026, '2025-2026', 'see', '4', '', $2, false, false, 'h3') RETURNING id",
+    )
+    .bind(unique_code)
+    .bind(key_shared)
+    .fetch_one(&pool)
+    .await
+    .unwrap();
+
+    let id_shared_2: i32 = sqlx::query_scalar(
+        "INSERT INTO iqps (course_code, course_name, branch, regulation, year, academic_year, exam, semester, note, filelink, from_library, approve_status, file_hash) VALUES ($1, 'Shared 2', 'IT', 'R22', 2026, '2025-2026', 'see', '4', '', $2, false, true, 'h3') RETURNING id",
+    )
+    .bind(unique_code)
+    .bind(key_shared)
+    .fetch_one(&pool)
+    .await
+    .unwrap();
+
+    // 1. Admin authorization remains enforced on /delete and /storage/orphans
+    let unauth_del = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/delete")
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(json!({ "id": id_unshared }).to_string()))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(unauth_del.status(), StatusCode::UNAUTHORIZED);
+
+    let unauth_orphans = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("GET")
+                .uri("/storage/orphans")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(unauth_orphans.status(), StatusCode::UNAUTHORIZED);
+
+    // 2. Storage deletion failure is NOT silently reported as success; DB soft-delete rolls back
+    fail_deletes.store(true, std::sync::atomic::Ordering::SeqCst);
+    let fail_resp = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/delete")
+                .header(header::AUTHORIZATION, format!("Bearer {}", jwt))
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(json!({ "id": id_unshared }).to_string()))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(fail_resp.status(), StatusCode::BAD_GATEWAY);
+    let still_active: bool = sqlx::query_scalar("SELECT NOT is_deleted FROM iqps WHERE id = $1")
+        .bind(id_unshared)
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert!(still_active, "Failed storage delete must roll back DB soft delete");
+    assert!(store.lock().await.contains_key(key_unshared));
+    fail_deletes.store(false, std::sync::atomic::Ordering::SeqCst);
+
+    // 3. Successful Admin queue deletion removes unreferenced Storage object & preserves unrelated object
+    let ok_resp = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/delete")
+                .header(header::AUTHORIZATION, format!("Bearer {}", jwt))
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(json!({ "id": id_unshared }).to_string()))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(ok_resp.status(), StatusCode::OK);
+    let is_deleted: bool = sqlx::query_scalar("SELECT is_deleted FROM iqps WHERE id = $1")
+        .bind(id_unshared)
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert!(is_deleted);
+    assert!(!store.lock().await.contains_key(key_unshared));
+    assert!(store.lock().await.contains_key(key_unrelated));
+
+    // 4. Shared Storage object is retained when another active paper references it
+    let shared_del_resp = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/delete")
+                .header(header::AUTHORIZATION, format!("Bearer {}", jwt))
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(json!({ "id": id_shared_1 }).to_string()))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(shared_del_resp.status(), StatusCode::OK);
+    assert!(
+        store.lock().await.contains_key(key_shared),
+        "Shared object must be retained while id_shared_2 is still active"
+    );
+
+    // 5. Hard delete failure rolls back and reports error instead of DeleteStatus::ok
+    fail_deletes.store(true, std::sync::atomic::Ordering::SeqCst);
+    let hd_fail_resp = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/harddelete")
+                .header(header::AUTHORIZATION, format!("Bearer {}", jwt))
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(json!({ "ids": [id_unrelated] }).to_string()))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    let hd_fail_json: Value =
+        serde_json::from_slice(&to_bytes(hd_fail_resp.into_body(), usize::MAX).await.unwrap()).unwrap();
+    assert_eq!(hd_fail_json["data"][0]["status"], "error");
+    let unrelated_exists: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM iqps WHERE id = $1")
+        .bind(id_unrelated)
+        .fetch_one(&pool)
+        .await
+        .unwrap();
+    assert_eq!(unrelated_exists, 1);
+    fail_deletes.store(false, std::sync::atomic::Ordering::SeqCst);
+
+    // 6. Orphan dry-run & confirmed cleanup
+    let orphan_report_resp = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("GET")
+                .uri("/storage/orphans")
+                .header(header::AUTHORIZATION, format!("Bearer {}", jwt))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(orphan_report_resp.status(), StatusCode::OK);
+    let orphan_json: Value =
+        serde_json::from_slice(&to_bytes(orphan_report_resp.into_body(), usize::MAX).await.unwrap())
+            .unwrap();
+    let orphans = orphan_json["data"]["orphaned_objects"].as_array().unwrap();
+    assert!(orphans.iter().any(|v| v == key_orphan));
+    assert!(!orphans.iter().any(|v| v == key_shared));
+
+    let unconfirmed_cleanup = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/storage/orphans/cleanup")
+                .header(header::AUTHORIZATION, format!("Bearer {}", jwt))
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(json!({ "confirm": false }).to_string()))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(unconfirmed_cleanup.status(), StatusCode::BAD_REQUEST);
+    assert!(store.lock().await.contains_key(key_orphan));
+
+    let confirmed_cleanup = router
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/storage/orphans/cleanup")
+                .header(header::AUTHORIZATION, format!("Bearer {}", jwt))
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(json!({ "confirm": true, "object_keys": [key_orphan, key_shared] }).to_string()))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(confirmed_cleanup.status(), StatusCode::OK);
+    assert!(!store.lock().await.contains_key(key_orphan));
+    assert!(store.lock().await.contains_key(key_shared));
+
+    // Cleanup test DB rows
+    sqlx::query("DELETE FROM iqps WHERE course_code = $1")
+        .bind(unique_code)
+        .execute(&pool)
+        .await
+        .unwrap();
+    let _ = id_shared_2;
+}
+
+#[tokio::test]
+async fn test_admin_queue_delete_local_storage_fallback() {
+    let Some(pool) = connect_local_test_pg().await else {
+        println!("Skipping local-storage fallback Admin delete test: no local PostgreSQL running");
+        return;
+    };
+    migrations::run_migrations(&pool).await.unwrap();
+
+    let tmp = tempdir().unwrap();
+    let storage_root = tmp.path();
+    std::fs::create_dir_all(storage_root.join("iqps/uploaded/unapproved")).unwrap();
+    std::fs::create_dir_all(storage_root.join("peqp/qp")).unwrap();
+
+    let local_slug = "iqps/uploaded/unapproved/local_999.pdf";
+    let local_file = storage_root.join(local_slug);
+    std::fs::write(&local_file, b"%PDF-1.4 local fallback").unwrap();
+    assert!(local_file.exists());
+
+    let env_vars = EnvVars::for_test("5432", storage_root).unwrap();
+    let db = db::Database::from_pool(pool.clone());
+    let vision = Arc::new(VisionProviderManager::new(VisionSystemConfig::default()));
+    let jwt = auth::generate_token("local-admin", &env_vars)
+        .await
+        .unwrap();
+    let router = get_router_with_storage(env_vars, db, vision, None);
+
+    let id_local: i32 = sqlx::query_scalar(
+        "INSERT INTO iqps (course_code, course_name, branch, regulation, year, academic_year, exam, semester, note, filelink, from_library, approve_status, file_hash) VALUES ('22LOC99', 'Local Fallback Paper', 'CSE', 'R22', 2026, '2025-2026', 'see', '4', '', $1, false, false, 'hloc') RETURNING id",
+    )
+    .bind(local_slug)
+    .fetch_one(&pool)
+    .await
+    .unwrap();
+
+    let resp = router
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/delete")
+                .header(header::AUTHORIZATION, format!("Bearer {}", jwt))
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(json!({ "id": id_local }).to_string()))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(resp.status(), StatusCode::OK);
+    assert!(!local_file.exists(), "Local fallback file must be removed on Admin delete");
+
+    sqlx::query("DELETE FROM iqps WHERE id = $1")
+        .bind(id_local)
+        .execute(&pool)
+        .await
+        .unwrap();
 }

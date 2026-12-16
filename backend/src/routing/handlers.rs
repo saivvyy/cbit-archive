@@ -742,7 +742,7 @@ pub async fn upload(
     let total_count = state.db.get_unapproved_papers_count().await?;
     let count = upload_statuses.len();
     let message = format!(
-        "🔔 {} uploaded to IQPS!\n\n<https://qp.metakgp.org/admin|Review> | Total Unapproved papers: *{}*",
+        "🔔 {} uploaded to CBIT Archive!\n\nTotal Unapproved papers: *{}*",
         if count == 1 {
             "A new paper was".into()
         } else {
@@ -765,23 +765,106 @@ pub struct DeleteReq {
     id: i32,
 }
 
-/// (Soft) Deletes a given paper.
+/// (Soft) Deletes a given paper from the Admin queue and cleans up its unreferenced Storage/local file.
 ///
 /// Request format - [`DeleteReq`]
 pub async fn delete(State(state): HandlerState, Json(body): Json<DeleteReq>) -> HandlerReturn<()> {
-    let paper_deleted = state.db.soft_delete(body.id).await?;
+    let paper = match state.db.get_paper_by_id(body.id).await {
+        Ok(p) => p,
+        _ => {
+            return Ok(BackendResponse::error(
+                "No paper was changed. Either the paper does not exist, or is already deleted.".into(),
+                StatusCode::BAD_REQUEST,
+            ));
+        }
+    };
 
-    if paper_deleted {
-        Ok(BackendResponse::ok(
-            "Succesfully deleted the paper.".into(),
-            (),
-        ))
+    let filelink = paper.qp.filelink.clone();
+    let remaining_active_refs = if filelink.trim().is_empty() {
+        1
     } else {
-        Ok(BackendResponse::error(
+        state
+            .db
+            .count_active_papers_by_filelink_excluding_id(&filelink, body.id)
+            .await?
+    };
+
+    let Some(tx) = state.db.soft_delete_tx(body.id).await? else {
+        return Ok(BackendResponse::error(
             "No paper was changed. Either the paper does not exist, or is already deleted.".into(),
             StatusCode::BAD_REQUEST,
-        ))
+        ));
+    };
+
+    if remaining_active_refs == 0 {
+        if crate::storage::is_supabase_object_key(&filelink) {
+            if let Some(ref storage) = state.storage {
+                if let Err(err) = storage.delete_pdf(&filelink).await {
+                    let _ = tx.rollback().await;
+                    tracing::error!(
+                        paper_id = body.id,
+                        object_key = %filelink,
+                        error = %err,
+                        "Aborted Admin queue deletion because Supabase Storage cleanup failed"
+                    );
+                    return Ok(BackendResponse::error(
+                        format!(
+                            "Failed to delete paper PDF from Supabase Storage ({}): {}",
+                            filelink, err
+                        ),
+                        StatusCode::BAD_GATEWAY,
+                    ));
+                }
+            } else {
+                let _ = tx.rollback().await;
+                return Ok(BackendResponse::error(
+                    "Supabase Storage is not configured; cannot delete cloud PDF object.".into(),
+                    StatusCode::SERVICE_UNAVAILABLE,
+                ));
+            }
+        } else if !filelink.trim().is_empty() {
+            let filepath = state.env_vars.paths.get_path_from_slug(&filelink);
+            if filepath.exists() {
+                if let Err(err) = fs::remove_file(&filepath).await {
+                    let _ = tx.rollback().await;
+                    tracing::error!(
+                        paper_id = body.id,
+                        filepath = %filepath.display(),
+                        error = %err,
+                        "Aborted Admin queue deletion because local file removal failed"
+                    );
+                    return Ok(BackendResponse::error(
+                        format!("Failed to delete local PDF file: {}", err),
+                        StatusCode::INTERNAL_SERVER_ERROR,
+                    ));
+                }
+            }
+        }
+    } else {
+        tracing::info!(
+            paper_id = body.id,
+            object_key = %filelink,
+            remaining_active_refs = remaining_active_refs,
+            "Skipped storage deletion because other active records still reference this object"
+        );
     }
+
+    if let Err(err) = tx.commit().await {
+        tracing::error!(
+            paper_id = body.id,
+            error = %err,
+            "Failed to commit Admin queue deletion transaction"
+        );
+        return Ok(BackendResponse::error(
+            "Error committing the deletion transaction.".into(),
+            StatusCode::INTERNAL_SERVER_ERROR,
+        ));
+    }
+
+    Ok(BackendResponse::ok(
+        "Successfully deleted the paper.".into(),
+        (),
+    ))
 }
 
 #[derive(Deserialize)]
@@ -827,38 +910,48 @@ pub async fn hard_delete(
     let mut deleted_count = 0;
     for id in body.ids {
         if let Ok(paper) = state.db.get_paper_by_id(id).await {
-            let ref_count = state
+            let remaining_refs = state
                 .db
-                .count_papers_by_filelink(&paper.qp.filelink)
+                .count_papers_by_filelink_excluding_id(&paper.qp.filelink, id)
                 .await
                 .unwrap_or(1);
 
             if crate::storage::is_supabase_object_key(&paper.qp.filelink) {
                 let tx = state.db.hard_delete(id).await?;
-                if tx.commit().await.is_err() {
-                    delete_statuses
-                        .push(DeleteStatus::error(id, "Error committing the transaction."));
-                    continue;
-                }
 
-                if ref_count <= 1 {
+                if remaining_refs == 0 {
                     if let Some(ref storage) = state.storage {
                         if let Err(err) = storage.delete_pdf(&paper.qp.filelink).await {
+                            let _ = tx.rollback().await;
                             tracing::error!(
                                 paper_id = id,
                                 object_key = %paper.qp.filelink,
                                 error = %err,
-                                "Paper removed from database, but Supabase Storage object deletion failed"
+                                "Rolled back hard delete because Supabase Storage object deletion failed"
                             );
+                            delete_statuses
+                                .push(DeleteStatus::error(id, "Failed to delete file from storage."));
+                            continue;
                         }
+                    } else {
+                        let _ = tx.rollback().await;
+                        delete_statuses
+                            .push(DeleteStatus::error(id, "Storage client is not configured."));
+                        continue;
                     }
                 } else {
                     tracing::info!(
                         paper_id = id,
                         object_key = %paper.qp.filelink,
-                        ref_count = ref_count,
+                        remaining_refs = remaining_refs,
                         "Skipped Supabase Storage deletion because other records still reference this object"
                     );
+                }
+
+                if tx.commit().await.is_err() {
+                    delete_statuses
+                        .push(DeleteStatus::error(id, "Error committing the transaction."));
+                    continue;
                 }
 
                 delete_statuses.push(DeleteStatus::ok(id));
@@ -866,7 +959,7 @@ pub async fn hard_delete(
             } else {
                 let tx = state.db.hard_delete(id).await?;
                 let filepath = state.env_vars.paths.get_path_from_slug(&paper.qp.filelink);
-                let remove_ok = if ref_count <= 1 {
+                let remove_ok = if remaining_refs == 0 && filepath.exists() {
                     fs::remove_file(&filepath).await.is_ok()
                 } else {
                     true
@@ -894,6 +987,120 @@ pub async fn hard_delete(
     };
 
     Ok(BackendResponse::ok(message, delete_statuses))
+}
+
+#[derive(Serialize)]
+/// Dry-run report of orphaned Supabase Storage objects under `papers/`.
+pub struct StorageOrphanReport {
+    total_storage_objects: usize,
+    active_db_references: usize,
+    orphaned_objects: Vec<String>,
+}
+
+/// Admin-only dry-run endpoint that compares Supabase Storage objects under `papers/`
+/// against active (`is_deleted = false`) database `filelink` references without deleting anything.
+pub async fn get_storage_orphans(State(state): HandlerState) -> HandlerReturn<StorageOrphanReport> {
+    let Some(ref storage) = state.storage else {
+        return Ok(BackendResponse::error(
+            "Supabase Storage is not configured.".into(),
+            StatusCode::SERVICE_UNAVAILABLE,
+        ));
+    };
+
+    let storage_keys = storage.list_objects("papers").await.map_err(|e| {
+        color_eyre::eyre::eyre!("Failed to list Supabase Storage objects: {}", e)
+    })?;
+    let active_links: std::collections::HashSet<String> =
+        state.db.get_active_filelinks().await?.into_iter().collect();
+
+    let orphaned_objects: Vec<String> = storage_keys
+        .iter()
+        .filter(|k| !active_links.contains(*k))
+        .cloned()
+        .collect();
+
+    Ok(BackendResponse::ok(
+        format!("Found {} orphaned storage object(s).", orphaned_objects.len()),
+        StorageOrphanReport {
+            total_storage_objects: storage_keys.len(),
+            active_db_references: active_links.len(),
+            orphaned_objects,
+        },
+    ))
+}
+
+#[derive(Deserialize)]
+/// Request format for confirmed orphan cleanup.
+pub struct OrphanCleanupReq {
+    confirm: bool,
+    object_keys: Option<Vec<String>>,
+}
+
+#[derive(Serialize)]
+/// Result of confirmed orphan cleanup.
+pub struct OrphanCleanupResult {
+    deleted: Vec<String>,
+    skipped_referenced: Vec<String>,
+    failed: Vec<String>,
+}
+
+/// Admin-only endpoint to clean up orphaned Supabase Storage objects.
+/// Requires `confirm: true` and re-verifies each object has zero active DB references before deleting.
+pub async fn cleanup_storage_orphans(
+    State(state): HandlerState,
+    Json(body): Json<OrphanCleanupReq>,
+) -> HandlerReturn<OrphanCleanupResult> {
+    if !body.confirm {
+        return Ok(BackendResponse::error(
+            "Explicit confirmation (`confirm: true`) is required before deleting orphaned objects."
+                .into(),
+            StatusCode::BAD_REQUEST,
+        ));
+    }
+
+    let Some(ref storage) = state.storage else {
+        return Ok(BackendResponse::error(
+            "Supabase Storage is not configured.".into(),
+            StatusCode::SERVICE_UNAVAILABLE,
+        ));
+    };
+
+    let candidates = match body.object_keys {
+        Some(keys) => keys,
+        None => storage.list_objects("papers").await.map_err(|e| {
+            color_eyre::eyre::eyre!("Failed to list Supabase Storage objects: {}", e)
+        })?,
+    };
+
+    let active_links: std::collections::HashSet<String> =
+        state.db.get_active_filelinks().await?.into_iter().collect();
+
+    let mut deleted = Vec::new();
+    let mut skipped_referenced = Vec::new();
+    let mut failed = Vec::new();
+
+    for key in candidates {
+        if !crate::storage::is_supabase_object_key(&key) || active_links.contains(&key) {
+            skipped_referenced.push(key);
+            continue;
+        }
+        match storage.delete_pdf(&key).await {
+            Ok(()) => deleted.push(key),
+            Err(err) => {
+                tracing::error!(object_key = %key, error = %err, "Failed to delete orphaned storage object");
+                failed.push(key);
+            }
+        }
+    }
+
+    Ok(BackendResponse::ok(
+        format!("Cleaned up {} orphaned storage object(s).", deleted.len()),
+        OrphanCleanupResult {
+            deleted,
+            skipped_referenced,
+            failed,
+        },
+    ))
 }
 
 /// Fetches all question papers that match one or more properties specified.

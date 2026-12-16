@@ -95,6 +95,14 @@ pub fn get_router_with_storage(
         .route("/edit", axum::routing::post(handlers::edit))
         .route("/delete", axum::routing::post(handlers::delete))
         .route("/harddelete", axum::routing::post(handlers::hard_delete))
+        .route(
+            "/storage/orphans",
+            axum::routing::get(handlers::get_storage_orphans),
+        )
+        .route(
+            "/storage/orphans/cleanup",
+            axum::routing::post(handlers::cleanup_storage_orphans),
+        )
         .route("/similar", axum::routing::get(handlers::similar))
         .route_layer(axum::middleware::from_fn_with_state(
             state.clone(),

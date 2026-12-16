@@ -39,6 +39,12 @@ venv/
 # Scratch, temporary verification artifacts, and OS files
 scratch/
 frontend/tests/*.png
+frontend/tests/*.mjs
 frontend/tests/verified_downloaded_paper.pdf
+frontend/tests/fixtures/Digital Logic and Computer Architecture 22ITC01N.pdf
+frontend/tests/fixtures/fd9829f-2b1e-4400-8585-29fe40e39938.pdf
 Thumbs.db
 .DS_Store
+.idea/
+*.swp
+*.swo

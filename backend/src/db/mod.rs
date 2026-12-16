@@ -298,10 +298,12 @@ impl Database {
         Ok((tx, old_filelink, new_qp))
     }
 
-    /// Sets the `is_deleted` field to true and `approve_status` to false. Only deletes uploaded papers.
-    ///
-    /// Returns a boolean that represents whether a db entry was affected or not. If more than one entry was affected, an error will be thrown and the transaction will be rolled back.
-    pub async fn soft_delete(&self, id: i32) -> Result<bool, color_eyre::eyre::Error> {
+    /// Sets `is_deleted = true` and `approve_status = false` inside a transaction that the caller
+    /// commits after external storage cleanup succeeds, or rolls back on failure.
+    pub async fn soft_delete_tx(
+        &self,
+        id: i32,
+    ) -> Result<Option<Transaction<'_, Postgres>>, color_eyre::eyre::Error> {
         let mut tx = self.connection.begin().await?;
 
         let rows_affected = sqlx::query(queries::SOFT_DELETE_ANY_BY_ID)
@@ -312,13 +314,28 @@ impl Database {
 
         if rows_affected > 1 {
             tx.rollback().await?;
-            Err(eyre!(
-                "Error: {} (> 1) papers were deleted. Rolling back.",
+            return Err(eyre!(
+                "Error: {} (> 1) papers were soft deleted. Rolling back.",
                 rows_affected
-            ))
-        } else {
+            ));
+        }
+        if rows_affected == 0 {
+            tx.rollback().await?;
+            return Ok(None);
+        }
+
+        Ok(Some(tx))
+    }
+
+    /// Sets the `is_deleted` field to true and `approve_status` to false. Only deletes uploaded papers.
+    ///
+    /// Returns a boolean that represents whether a db entry was affected or not. If more than one entry was affected, an error will be thrown and the transaction will be rolled back.
+    pub async fn soft_delete(&self, id: i32) -> Result<bool, color_eyre::eyre::Error> {
+        if let Some(tx) = self.soft_delete_tx(id).await? {
             tx.commit().await?;
-            Ok(rows_affected == 1)
+            Ok(true)
+        } else {
+            Ok(false)
         }
     }
 
@@ -523,6 +540,49 @@ impl Database {
             .fetch_one(&self.connection)
             .await?;
         Ok(count.0)
+    }
+
+    /// Returns the number of non-deleted (`is_deleted = false`) database rows referencing `filelink`,
+    /// excluding `exclude_id`. Used during Admin queue deletion to preserve shared objects.
+    pub async fn count_active_papers_by_filelink_excluding_id(
+        &self,
+        filelink: &str,
+        exclude_id: i32,
+    ) -> Result<i64, sqlx::Error> {
+        let count: (i64,) = sqlx::query_as(
+            "SELECT COUNT(*) FROM iqps WHERE filelink = $1 AND is_deleted = false AND id != $2",
+        )
+        .bind(filelink)
+        .bind(exclude_id)
+        .fetch_one(&self.connection)
+        .await?;
+        Ok(count.0)
+    }
+
+    /// Returns the number of database rows (active or trashed) referencing `filelink`, excluding `exclude_id`.
+    /// Used during hard deletion to preserve shared objects.
+    pub async fn count_papers_by_filelink_excluding_id(
+        &self,
+        filelink: &str,
+        exclude_id: i32,
+    ) -> Result<i64, sqlx::Error> {
+        let count: (i64,) =
+            sqlx::query_as("SELECT COUNT(*) FROM iqps WHERE filelink = $1 AND id != $2")
+                .bind(filelink)
+                .bind(exclude_id)
+                .fetch_one(&self.connection)
+                .await?;
+        Ok(count.0)
+    }
+
+    /// Returns all distinct non-empty `filelink` values for active (`is_deleted = false`) papers.
+    pub async fn get_active_filelinks(&self) -> Result<Vec<String>, sqlx::Error> {
+        let rows: Vec<(String,)> = sqlx::query_as(
+            "SELECT DISTINCT filelink FROM iqps WHERE is_deleted = false AND filelink != ''",
+        )
+        .fetch_all(&self.connection)
+        .await?;
+        Ok(rows.into_iter().map(|r| r.0).collect())
     }
 
     /// Updates filelink for an uploaded question paper uploaded using the [crate::db::Database::insert_new_uploaded_qp] or [crate::db::Database::insert_new_library_qp] function. Takes the same transaction that the previous function used.

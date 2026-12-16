@@ -1,5 +1,5 @@
 //! Utils for parsing paths on the server and to store/retrieve paths from the database
-//! A "slug" is the part of the path common to the question paper and is stored in the database. Depending on the requirements, either a URL (eg: static.metakgp.org) or a path (/srv/static) can be prepended to the slug to get the final path to copy/serve/move the question paper to/from.
+//! A "slug" is the part of the path common to the question paper and is stored in the database. Depending on the requirements, either a URL (eg: http://localhost:8080/files) or a path (/srv/static) can be prepended to the slug to get the final path to copy/serve/move the question paper to/from.
 
 use std::{
     fs,
@@ -57,8 +57,8 @@ pub struct Paths {
 impl Default for Paths {
     fn default() -> Self {
         Self {
-            static_files_url: Url::parse("https://metakgp.org")
-                .expect("This library thinks https://metakgp.org is not a valid URL."),
+            static_files_url: Url::parse("http://localhost:8080/files")
+                .expect("Default static_files_url must be a valid URL."),
             static_files_path: PathBuf::default(),
             path_slugs: PathTriad::default(),
         }
@@ -69,7 +69,7 @@ impl Paths {
     /// Creates a new `Paths` struct
     /// # Arguments
     ///
-    /// * `static_files_url` - The static files server URL (eg: https://static.metakgp.org)
+    /// * `static_files_url` - The static files server URL (eg: http://localhost:8080/files)
     /// * `static_file_storage_location` - The path to the location on the server from which the static files are served (eg: /srv/static)
     /// * `uploaded_qps_relative_path` - The path to the uploaded question papers, relative to the static files storage location. (eg: /iqps/uploaded)
     /// * `library_qps_relative_path` - The path to the library question papers, relative to the static files storage location. (eg: /peqp/qp)

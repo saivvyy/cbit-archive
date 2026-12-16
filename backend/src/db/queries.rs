@@ -121,7 +121,7 @@ pub fn get_similar_papers_query(
 
 /// Soft deletes a paper (sets `approve_status` to false and `is_deleted` to true) of any paper.
 pub const SOFT_DELETE_ANY_BY_ID: &str =
-    "UPDATE iqps SET approve_status=false, is_deleted = true WHERE id=$1";
+    "UPDATE iqps SET approve_status=false, is_deleted = true WHERE id=$1 AND is_deleted = false";
 
 /// Hard deletes a paper (removes it from the database)
 pub const HARD_DELETE_BY_ID: &str = "DELETE FROM iqps WHERE id=$1";

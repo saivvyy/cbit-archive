@@ -1,7 +1,7 @@
 services:
-  iqps-backend:
-    image: metakgporg/iqps-backend
-    container_name: iqps-backend
+  cbit-archive-backend:
+    image: cbit-archive-backend
+    container_name: cbit-archive-backend
     build: .
     restart: always
     env_file:
@@ -9,10 +9,10 @@ services:
     networks:
       metaploy-network:
         aliases:
-          - iqps-backend
+          - cbit-archive-backend
       metaploy-private-network:
     volumes:
-      - ./logs:/var/log/iqps/logs
+      - ./logs:/var/log/cbit-archive/logs
       - nginx-config-volume:/etc/nginx/sites-enabled
       - odins-vault:/srv/static
     logging:

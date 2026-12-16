@@ -425,6 +425,105 @@ impl SupabaseStorageClient {
         Err(map_http_storage_error(status, clean_body))
     }
 
+    /// Lists object keys under `prefix` (e.g. `"papers"`) by traversing one folder level (`papers/{id}/...`).
+    pub async fn list_objects(&self, prefix: &str) -> Result<Vec<String>, StorageError> {
+        #[derive(Serialize)]
+        struct ListReq<'a> {
+            prefix: &'a str,
+            limit: u32,
+        }
+        #[derive(Deserialize)]
+        struct ListEntry {
+            name: String,
+            id: Option<String>,
+        }
+
+        let clean_prefix = prefix.trim_matches('/');
+        let url = format!("{}/storage/v1/object/list/{}", self.config.url, self.config.bucket);
+        let key = self.config.service_role_key();
+
+        let top_resp = self
+            .client
+            .post(&url)
+            .header("Authorization", format!("Bearer {}", key))
+            .header("apikey", key)
+            .json(&ListReq {
+                prefix: clean_prefix,
+                limit: 1000,
+            })
+            .send()
+            .await
+            .map_err(|e| StorageError::Upstream {
+                status: None,
+                message: sanitize_storage_message(&e.to_string(), key),
+            })?;
+
+        let top_status = top_resp.status();
+        if !top_status.is_success() {
+            let body = top_resp.text().await.unwrap_or_default();
+            return Err(map_http_storage_error(
+                top_status,
+                sanitize_storage_message(&body, key),
+            ));
+        }
+
+        let entries: Vec<ListEntry> = top_resp.json().await.map_err(|e| StorageError::Upstream {
+            status: None,
+            message: sanitize_storage_message(&e.to_string(), key),
+        })?;
+
+        let mut keys = Vec::new();
+        for entry in entries {
+            let joined = if clean_prefix.is_empty() {
+                entry.name.clone()
+            } else {
+                format!("{}/{}", clean_prefix, entry.name)
+            };
+            if entry.id.is_some() {
+                keys.push(joined);
+            } else {
+                // Folder entry (e.g. `papers/2`); list objects inside it
+                let sub_resp = self
+                    .client
+                    .post(&url)
+                    .header("Authorization", format!("Bearer {}", key))
+                    .header("apikey", key)
+                    .json(&ListReq {
+                        prefix: &joined,
+                        limit: 1000,
+                    })
+                    .send()
+                    .await
+                    .map_err(|e| StorageError::Upstream {
+                        status: None,
+                        message: sanitize_storage_message(&e.to_string(), key),
+                    })?;
+
+                let sub_status = sub_resp.status();
+                if !sub_status.is_success() {
+                    let body = sub_resp.text().await.unwrap_or_default();
+                    return Err(map_http_storage_error(
+                        sub_status,
+                        sanitize_storage_message(&body, key),
+                    ));
+                }
+
+                let sub_entries: Vec<ListEntry> =
+                    sub_resp.json().await.map_err(|e| StorageError::Upstream {
+                        status: None,
+                        message: sanitize_storage_message(&e.to_string(), key),
+                    })?;
+
+                for sub in sub_entries {
+                    if sub.id.is_some() {
+                        keys.push(format!("{}/{}", joined, sub.name));
+                    }
+                }
+            }
+        }
+        Ok(keys)
+    }
+
     /// Queries bucket metadata to confirm bucket existence and private (`public == false`) status.
     pub async fn get_bucket_metadata(&self) -> Result<BucketMetadata, StorageError> {
         let url = format!("{}/storage/v1/bucket/{}", self.config.url, self.config.bucket);

@@ -216,7 +216,7 @@ impl EnvVars {
             .unwrap_or("./log/application.log".to_string())
             .into();
         let static_files_url =
-            std::env::var("STATIC_FILES_URL").unwrap_or("https://static.metakgp.org".to_string());
+            std::env::var("STATIC_FILES_URL").unwrap_or("http://localhost:8080/files".to_string());
         let static_file_storage_location = std::env::var("STATIC_FILE_STORAGE_LOCATION")
             .unwrap_or("/srv/static".to_string())
             .into();
@@ -230,7 +230,7 @@ impl EnvVars {
             .map(|s| s.parse())
             .unwrap_or(Ok(8080))?;
         let cors_allowed_origins = std::env::var("CORS_ALLOWED_ORIGINS")
-            .unwrap_or("https://qp.metakgp.org,http://localhost:5173,http://127.0.0.1:5173".to_string());
+            .unwrap_or("http://localhost:5173,http://127.0.0.1:5173".to_string());
 
         Ok(Self {
             app_env,

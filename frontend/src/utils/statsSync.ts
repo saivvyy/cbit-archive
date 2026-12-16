@@ -1,9 +1,9 @@
-export const ARCHIVE_STATS_UPDATED_EVENT = 'iqps:stats-updated';
+export const ARCHIVE_STATS_UPDATED_EVENT = 'cbit-archive:stats-updated';
 
 let broadcastChannel: BroadcastChannel | null = null;
 try {
   if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
-    broadcastChannel = new BroadcastChannel('iqps-archive-sync');
+    broadcastChannel = new BroadcastChannel('cbit-archive-sync');
   }
 } catch {
   broadcastChannel = null;

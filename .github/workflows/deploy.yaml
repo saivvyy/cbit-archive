@@ -30,27 +30,27 @@ jobs:
                   username: ${{ secrets.DOCKERHUB_USERNAME }}
                   password: ${{ secrets.DOCKERHUB_PASSWORD }}
 
-            - name: Cache Docker layers for IQPS Backend
+            - name: Cache Docker layers for CBIT Archive Backend
               uses: actions/cache@v3
               with:
-                  path: /tmp/.buildx-cache-iqps-backend
-                  key: ${{ runner.os }}-buildx-iqps-backend-${{ github.sha }}
+                  path: /tmp/.buildx-cache-cbit-archive-backend
+                  key: ${{ runner.os }}-buildx-cbit-archive-backend-${{ github.sha }}
                   restore-keys: |
-                      ${{ runner.os }}-buildx-iqps-backend-
+                      ${{ runner.os }}-buildx-cbit-archive-backend-
 
-            - name: Build & Push IQPS Backend
+            - name: Build & Push CBIT Archive Backend
               uses: docker/build-push-action@v5
               with:
                   context: ./backend/
                   push: true
-                  tags: ${{ secrets.DOCKERHUB_USERNAME }}/iqps-backend:latest
-                  cache-from: type=local,src=/tmp/.buildx-cache-iqps-backend
-                  cache-to: type=local,dest=/tmp/.buildx-cache-iqps-backend-new,mode=max
+                  tags: ${{ secrets.DOCKERHUB_USERNAME }}/cbit-archive-backend:latest
+                  cache-from: type=local,src=/tmp/.buildx-cache-cbit-archive-backend
+                  cache-to: type=local,dest=/tmp/.buildx-cache-cbit-archive-backend-new,mode=max
 
-            - name: Move IQPS cache
+            - name: Move Docker cache
               run: |
-                  rm -rf /tmp/.buildx-cache-iqps-backend
-                  mv /tmp/.buildx-cache-iqps-backend-new /tmp/.buildx-cache-iqps-backend
+                  rm -rf /tmp/.buildx-cache-cbit-archive-backend
+                  mv /tmp/.buildx-cache-cbit-archive-backend-new /tmp/.buildx-cache-cbit-archive-backend
 
     push:
         name: Push Code Stage
