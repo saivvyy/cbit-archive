@@ -1,7 +1,6 @@
 import { getOAuthLoginUrl, useAuthContext } from "../utils/auth";
 import { useTheme } from "../utils/theme";
 import { Header } from "../components/Common/Common";
-import { MdLogout } from "react-icons/md";
 import { FaGithub, FaShieldHalved, FaArrowLeft } from "react-icons/fa6";
 import { Link, Outlet } from "react-router-dom";
 import "./styles/admin_dashboard.scss";
@@ -104,15 +103,6 @@ function AdminLayout() {
       <Header
         title="Admin Moderation Dashboard"
         subtitle="Review, moderate, and manage uploaded question paper submissions."
-        link={{
-          onClick: (e) => {
-            e.preventDefault();
-            auth.logout();
-          },
-          text: "End current administrator session?",
-          button_text: "Logout",
-          icon: MdLogout,
-        }}
       />
 
       <Outlet />

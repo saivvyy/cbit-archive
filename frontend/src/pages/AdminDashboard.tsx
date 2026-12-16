@@ -1,20 +1,13 @@
-import { useEffect, useState, useRef, useMemo } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useAuthContext } from "../utils/auth";
 import { makeRequest } from "../utils/backend";
 import { IAdminDashboardQP } from "../types/question_paper";
-import { Header } from "../components/Common/Common";
 
 import "./styles/admin_dashboard.scss";
 import { QPCard } from "../components/AdminDashboard/QPCard";
-import { MdLogout } from "react-icons/md";
 import PaperEditModal from "../components/Common/PaperEditModal";
-import Spinner from "../components/Spinner/Spinner";
 import toast from "react-hot-toast";
-import {
-	extractDetailsFromText,
-	extractTextFromPDF,
-	IExtractedDetails,
-} from "../utils/autofillData";
+import { IExtractedDetails } from "../utils/autofillData";
 import { FaX, FaTriangleExclamation, FaArrowRotateRight, FaInbox } from "react-icons/fa6";
 import { Link, useSearchParams } from "react-router-dom";
 import { formatCourseTitle } from "../utils/formatCourseTitle";
@@ -37,12 +30,9 @@ function AdminDashboard() {
 	>([]);
 	const [awaitingResponse, setAwaitingResponse] = useState<boolean>(false);
 	const [fetchError, setFetchError] = useState<string | null>(null);
-	const [ocrDetails, setOcrDetails] = useState<
+	const [ocrDetails] = useState<
 		Map<number, IExtractedDetails>
 	>(new Map());
-	const [ocrRequests, setOcrRequests] = useState<IAdminDashboardQP[]>([]);
-	const [ocrMessage, setOcrMessage] = useState<string | null>(null);
-	const [ocrLoopOn, setOcrLoopOn] = useState<boolean>(false);
 
 	const [selectedQPaper, setSelectedQPaper] = useState<SelectedPaper | null>(
     null
@@ -50,10 +40,6 @@ function AdminDashboard() {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const justApprovedIdRef = useRef<number | null>(null);
-
-  const numUniqueCourseCodes = useMemo(() => {
-    return new Set(unapprovedPapers.map((paper) => paper.course_code)).size;
-  }, [unapprovedPapers]);
 
   const paperRef =
     selectedQPaper === null
@@ -110,7 +96,7 @@ function AdminDashboard() {
 				return true;
 			} else if (response.status_code === 401) {
 				toast.error("Administrator session expired. Please sign in again.");
-				auth.logout();
+				auth.logout(true);
 				return false;
 			} else {
 				toast.error(
@@ -131,10 +117,9 @@ function AdminDashboard() {
 
 		if (papers.status === "success") {
 			setUnapprovedPapers(papers.data);
-			setOcrRequests(papers.data.slice(0, 20));
 		} else if (papers.status_code === 401) {
 			toast.error("Administrator session expired or unauthorized. Please sign in again.");
-			auth.logout();
+			auth.logout(true);
 		} else {
 			setFetchError(papers.message || "Failed to load moderation queue from server.");
 			toast.error(`Could not load moderation queue: ${papers.message}`);
@@ -154,7 +139,7 @@ function AdminDashboard() {
       });
     } else if (response.status_code === 401) {
       toast.error("Administrator session expired. Please sign in again.");
-      auth.logout();
+      auth.logout(true);
     } else {
       toast.error(
         `Could not fetch details for paper with id:${id}`
@@ -266,48 +251,6 @@ function AdminDashboard() {
 			fetchUnapprovedPapers();
 	}, []);
 
-	const storeOcrDetails = async (paper: IAdminDashboardQP) => {
-		if (!ocrDetails.has(paper.id)) {
-			setOcrMessage(
-				`Running OCR for ${formatCourseTitle(paper.course_name)} - ${paper.course_code} (id: ${paper.id})`,
-			);
-			const response = await fetch(paper.filelink);
-
-			if (response.ok) {
-				try {
-					const pdfData = await response.arrayBuffer();
-					const pdfText = await extractTextFromPDF(pdfData);
-
-					setOcrDetails((currentValue) =>
-						currentValue.set(
-							paper.id,
-							extractDetailsFromText(pdfText),
-						),
-					);
-				} catch (e) {
-					toast.error(`OCR failed for id:${paper.id}. Error: ${e}`);
-				}
-			}
-		}
-	};
-
-	const ocrDetailsLoop = async () => {
-		if (!ocrLoopOn) {
-			setOcrLoopOn(true);
-			const request = ocrRequests.shift();
-
-			if (request) {
-				await storeOcrDetails(request);
-			}
-			setOcrRequests((reqs) => reqs.filter((req) => req !== request));
-			setOcrLoopOn(false);
-		}
-	};
-
-	// useEffect(() => {
-	// 	ocrDetailsLoop();
-	// }, [ocrRequests])
-
 	return (
 		<>
 			<div className="dashboard-container">
@@ -324,15 +267,6 @@ function AdminDashboard() {
 								<b>Unapproved papers</b>:{" "}
 								{unapprovedPapers.length}
 							</p>
-							<p>
-								<b>Unique Course Codes</b>:{" "}
-								{numUniqueCourseCodes}
-							</p>
-							<p>
-								<b>OCR details</b>: {ocrDetails.size} papers
-								(loop {ocrLoopOn ? "On" : "Off"})
-							</p>
-							{ocrMessage !== null && <p>{ocrMessage}</p>}
 						</div>
 						<div className="papers-panel">
 							{fetchError ? (
@@ -369,14 +303,6 @@ function AdminDashboard() {
 									<QPCard
 										onEdit={(e) => {
 											e.preventDefault();
-
-											if (!ocrDetails.has(paper.id)) {
-												// If ocr doesn't exist, push to the start of the queue
-												setOcrRequests((reqs) => [
-													paper,
-													...reqs,
-												]);
-											}
 											openUnapproved(i);
 										}}
 										onDelete={(e) => {

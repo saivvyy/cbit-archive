@@ -527,3 +527,108 @@
 .header {
   margin-bottom: 1.5rem;
 }
+
+// =============================================================================
+// LOGOUT CONFIRMATION DIALOG
+// =============================================================================
+.logout-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: $modal-backdrop;
+}
+
+.logout-confirm-dialog {
+  width: 100%;
+  max-width: 420px;
+  background-color: $surface-elevated;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  box-shadow: $shadow-modal;
+  padding: 1.5rem;
+  color: $text-primary;
+
+  .logout-confirm-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+
+    .logout-confirm-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: $radius-sm;
+      background-color: $color-error-light;
+      color: $color-error;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 0;
+      font-family: $font-heading;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: $text-primary;
+    }
+  }
+
+  .logout-confirm-message {
+    margin: 0 0 1.35rem;
+    font-family: $font-body;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: $text-secondary;
+  }
+
+  .logout-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.65rem;
+
+    .logout-cancel-btn {
+      padding: 0.5rem 1rem;
+      border-radius: $radius-sm;
+      border: 1px solid $border-color;
+      background-color: $surface-2;
+      color: $text-primary;
+      font-family: $font-body;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color $transition-fast, border-color $transition-fast;
+
+      &:hover {
+        background-color: $surface-3;
+        border-color: $border-strong;
+      }
+    }
+
+    .logout-confirm-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1.05rem;
+      border-radius: $radius-sm;
+      border: 1px solid $color-error-border;
+      background-color: $color-error;
+      color: #ffffff;
+      font-family: $font-body;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity $transition-fast, transform $transition-fast;
+
+      &:hover {
+        opacity: 0.92;
+      }
+    }
+  }
+}

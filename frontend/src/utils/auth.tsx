@@ -1,11 +1,13 @@
 import React, {
 	createContext,
+	useCallback,
 	useContext,
 	useEffect,
 	useMemo,
 	useState,
 } from "react";
 import { useNavigate } from "react-router-dom";
+import { MdLogout } from "react-icons/md";
 import { makeRequest } from "./backend";
 
 interface IAuthContext {
@@ -13,7 +15,7 @@ interface IAuthContext {
 	isCheckingAuth: boolean;
 	jwt: string | null;
 	login: (jwt: string) => void;
-	logout: () => void;
+	logout: (skipConfirm?: boolean) => void;
 }
 
 const DEFAULT_AUTH_CONTEXT: IAuthContext = {
@@ -38,6 +40,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 	const [jwt, setJwt] = useState<string | null>(getLsAuthJwt);
 	const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => Boolean(getLsAuthJwt()));
 	const [isCheckingAuth, setIsCheckingAuth] = useState<boolean>(() => Boolean(getLsAuthJwt()));
+	const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
 	const login = (newJwt: string) => {
 		localStorage.setItem("jwt", newJwt);
@@ -46,13 +49,33 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 		setIsCheckingAuth(false);
 	};
 
-	const logout = () => {
+	const performLogout = useCallback(() => {
+		setShowLogoutConfirm(false);
 		localStorage.removeItem("jwt");
 		setJwt(null);
 		setIsAuthenticated(false);
 		setIsCheckingAuth(false);
 		navigate('/');
-	};
+	}, [navigate]);
+
+	const logout = useCallback((skipConfirm = false) => {
+		if (skipConfirm) {
+			performLogout();
+		} else {
+			setShowLogoutConfirm(true);
+		}
+	}, [performLogout]);
+
+	useEffect(() => {
+		if (!showLogoutConfirm) return;
+		const onKeyDown = (e: KeyboardEvent) => {
+			if (e.key === "Escape") {
+				setShowLogoutConfirm(false);
+			}
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => window.removeEventListener("keydown", onKeyDown);
+	}, [showLogoutConfirm]);
 
 	const checkAuth = async (token: string) => {
 		setIsCheckingAuth(true);
@@ -91,10 +114,55 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 			login,
 			logout,
 		}),
-		[isAuthenticated, isCheckingAuth, jwt],
+		[isAuthenticated, isCheckingAuth, jwt, logout],
 	);
 
-	return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+	return (
+		<AuthContext.Provider value={value}>
+			{children}
+			{showLogoutConfirm && (
+				<div
+					className="logout-confirm-overlay"
+					role="dialog"
+					aria-modal="true"
+					aria-labelledby="logout-confirm-title"
+					onClick={() => setShowLogoutConfirm(false)}
+				>
+					<div
+						className="logout-confirm-dialog"
+						onClick={(e) => e.stopPropagation()}
+					>
+						<div className="logout-confirm-header">
+							<div className="logout-confirm-icon" aria-hidden="true">
+								<MdLogout />
+							</div>
+							<h3 id="logout-confirm-title">End Admin Session?</h3>
+						</div>
+						<p className="logout-confirm-message">
+							Are you sure you want to log out of your CBIT Archive administrator session? You will need to sign in again to moderate papers.
+						</p>
+						<div className="logout-confirm-actions">
+							<button
+								type="button"
+								className="logout-cancel-btn"
+								onClick={() => setShowLogoutConfirm(false)}
+							>
+								Cancel
+							</button>
+							<button
+								type="button"
+								className="logout-confirm-btn"
+								onClick={performLogout}
+							>
+								<MdLogout aria-hidden="true" />
+								<span>Log Out</span>
+							</button>
+						</div>
+					</div>
+				</div>
+			)}
+		</AuthContext.Provider>
+	);
 }
 
 export const getOAuthLoginUrl = (): string | null => {
