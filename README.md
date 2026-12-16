@@ -54,6 +54,8 @@ For subject catalogue and curriculum setup, see [docs/catalogue_curriculum_guide
 
 ---
 
-## License
+## License & Acknowledgments
 
 Distributed under the terms in [LICENSE](LICENSE).
+
+Adapted from an open-source project by **metakgp**.
