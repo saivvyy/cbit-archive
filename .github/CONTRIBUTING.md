@@ -6,4 +6,4 @@ Contributions are what make the open source community such an amazing place to l
 If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
 Don't forget to give the project a star! Thanks again!
 
-For development instructions, see the [development section](../README.md#development) of the README.
+For development instructions, see the [development section](https://github.com/saivvyy/cbit-archive#development) of the README.
