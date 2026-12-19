@@ -69,7 +69,7 @@
     background-color: $btn-secondary-bg;
     color: $btn-secondary-text;
     cursor: pointer;
-    transition: all $transition-fast;
+    transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast, transform 150ms ease-out;
 
     &:hover {
       background-color: $btn-secondary-hover;

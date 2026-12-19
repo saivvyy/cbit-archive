@@ -78,7 +78,7 @@
     cursor: pointer;
     font-family: inherit;
     font-size: 0.8125rem;
-    transition: all $transition-fast;
+    transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, opacity $transition-fast;
 
     &.icon-btn {
       display: inline-flex;

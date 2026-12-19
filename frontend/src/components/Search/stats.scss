@@ -12,10 +12,11 @@
   background-color: $surface-2;
   border: 1px solid $border-color;
   border-radius: $radius-pill;
-  transition: all $transition-fast;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
 
   strong {
     color: $text-primary;
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
 }

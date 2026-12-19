@@ -9,7 +9,7 @@
   border: 1px solid $border-color;
   border-radius: $radius-md;
   box-shadow: $shadow-sm;
-  transition: all $transition-fast;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast;
 
   &:hover {
     border-color: $border-strong;
@@ -220,7 +220,7 @@
       font-weight: 500;
       color: $btn-secondary-text;
       cursor: pointer;
-      transition: all $transition-fast;
+      transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast;
 
       &:hover:not(:disabled) {
         background-color: $btn-secondary-hover;
@@ -248,7 +248,7 @@
       color: $text-muted;
       cursor: pointer;
       font-size: 0.8125rem;
-      transition: all $transition-fast;
+      transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast;
 
       &:hover:not(:disabled) {
         color: $color-papaya-text;

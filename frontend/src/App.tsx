@@ -16,8 +16,11 @@ function App() {
       <BrowserRouter>
         <AuthProvider>
           <div className="app-layout">
+            <a href="#main-content" className="skip-to-content">
+              Skip to content
+            </a>
             <Navbar />
-            <main className="app-main">
+            <main id="main-content" className="app-main" tabIndex={-1}>
               <Routes>
                 <Route
                   path="/"

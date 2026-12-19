@@ -224,7 +224,7 @@
         background-color: $surface-2;
         color: $text-muted;
         cursor: pointer;
-        transition: all $transition-fast;
+        transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast;
         font-size: 1.25rem;
 
         &:hover {
@@ -266,7 +266,7 @@
       font-size: 0.8125rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all $transition-fast;
+      transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast;
 
       &.active {
         background-color: $surface-1;
@@ -421,7 +421,7 @@
       background-color: $surface-2;
       color: $text-secondary;
       cursor: pointer;
-      transition: all $transition-fast;
+      transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast;
 
       .sem-num {
         font-size: 0.8125rem;
@@ -480,7 +480,7 @@
         font-size: 0.78125rem;
         font-weight: 500;
         cursor: pointer;
-        transition: all $transition-fast;
+        transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast;
 
         &:hover {
           background-color: $surface-hover;
@@ -539,7 +539,7 @@
       font-size: 0.8125rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all $transition-fast;
+      transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast;
 
       &:hover {
         background-color: $surface-hover;
@@ -724,7 +724,7 @@
       font-size: 0.8125rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all $transition-fast;
+      transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast;
 
       &:hover {
         background-color: $surface-hover;
@@ -745,7 +745,7 @@
       font-size: 0.8125rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all $transition-fast;
+      transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast;
 
       &:hover:not(:disabled) {
         background-color: $surface-hover;
@@ -771,7 +771,7 @@
       font-size: 0.8125rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all $transition-fast;
+      transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast;
 
       .spinner {
         width: 0.875rem;

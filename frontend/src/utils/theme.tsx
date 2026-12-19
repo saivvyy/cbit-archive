@@ -47,7 +47,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, [theme]);
 
   const toggleTheme = () => {
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
     setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        root.classList.remove('theme-switching');
+      });
+    });
   };
 
   const setTheme = (newTheme: Theme) => {

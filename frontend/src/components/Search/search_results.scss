@@ -172,12 +172,14 @@
   justify-content: space-between;
   gap: 1.25rem;
   box-shadow: $shadow-sm;
-  transition: all $transition-fast;
+  transition: border-color $transition-fast, box-shadow $transition-fast, transform 150ms ease-out;
 
-  &:hover {
-    border-color: $border-strong;
-    box-shadow: $shadow-md;
-    transform: translateY(-1px);
+  @media (hover: hover) {
+    &:hover {
+      border-color: $border-strong;
+      box-shadow: $shadow-md;
+      transform: translateY(-1px);
+    }
   }
 
   @media (max-width: $breakpoint-md) {
@@ -292,18 +294,20 @@
       border-radius: $radius-sm;
       cursor: pointer;
       box-shadow: $shadow-xs;
-      transition: all $transition-fast;
+      transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast, transform 150ms ease-out, opacity $transition-fast;
 
       .download-icon {
         font-size: 0.875rem;
       }
 
-      &:hover:not(:disabled) {
-        background-color: $btn-primary-hover;
-        border-color: $border-strong;
-        color: $btn-primary-text;
-        box-shadow: $shadow-sm;
-        transform: translateY(-1px);
+      @media (hover: hover) {
+        &:hover:not(:disabled) {
+          background-color: $btn-primary-hover;
+          border-color: $border-strong;
+          color: $btn-primary-text;
+          box-shadow: $shadow-sm;
+          transform: translateY(-1px);
+        }
       }
 
       &:disabled {
@@ -326,7 +330,7 @@
       border-radius: $radius-sm;
       text-decoration: none;
       box-shadow: $shadow-xs;
-      transition: all $transition-fast;
+      transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast, transform 150ms ease-out;
 
       .pdf-icon {
         color: $color-papaya;
@@ -338,13 +342,15 @@
         color: $text-muted;
       }
 
-      &:hover {
-        background-color: $btn-secondary-hover;
-        border-color: $border-strong;
-        color: $text-primary;
-        box-shadow: $shadow-sm;
-        text-decoration: none;
-        transform: translateY(-1px);
+      @media (hover: hover) {
+        &:hover {
+          background-color: $btn-secondary-hover;
+          border-color: $border-strong;
+          color: $text-primary;
+          box-shadow: $shadow-sm;
+          text-decoration: none;
+          transform: translateY(-1px);
+        }
       }
     }
 
@@ -364,15 +370,17 @@
       text-decoration: none;
       font-size: 0.95rem;
       box-shadow: $shadow-xs;
-      transition: all $transition-fast;
+      transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast, transform 150ms ease-out;
 
-      &:hover {
-        background-color: $btn-secondary-hover;
-        color: $text-primary;
-        border-color: $border-strong;
-        text-decoration: none;
-        box-shadow: $shadow-sm;
-        transform: translateY(-1px);
+      @media (hover: hover) {
+        &:hover {
+          background-color: $btn-secondary-hover;
+          color: $text-primary;
+          border-color: $border-strong;
+          text-decoration: none;
+          box-shadow: $shadow-sm;
+          transform: translateY(-1px);
+        }
       }
     }
   }

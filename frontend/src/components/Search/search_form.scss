@@ -135,12 +135,14 @@
       cursor: pointer;
       white-space: nowrap;
       box-shadow: $shadow-sm;
-      transition: all $transition-fast;
+      transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, box-shadow $transition-fast, transform 150ms ease-out, opacity $transition-fast;
 
-      &:hover:not(:disabled) {
-        background-color: $btn-primary-hover;
-        box-shadow: $shadow-md;
-        transform: translateY(-1px);
+      @media (hover: hover) {
+        &:hover:not(:disabled) {
+          background-color: $btn-primary-hover;
+          box-shadow: $shadow-md;
+          transform: translateY(-1px);
+        }
       }
 
       &:active:not(:disabled) {
@@ -226,13 +228,14 @@
           color: $text-secondary;
           border-radius: calc(#{$radius-sm} - 2px);
           cursor: pointer;
-          user-select: none;
           box-shadow: none;
-          transition: all $transition-fast;
+          transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
 
-          &:hover:not(.selected) {
-            background-color: $surface-hover;
-            color: $text-primary;
+          @media (hover: hover) {
+            &:hover:not(.selected) {
+              background-color: $surface-hover;
+              color: $text-primary;
+            }
           }
 
           &.exam-mid1:hover:not(.selected),
@@ -336,12 +339,14 @@
         color: $btn-secondary-text;
         cursor: pointer;
         box-shadow: $shadow-xs;
-        transition: all $transition-fast;
+        transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast, opacity $transition-fast;
 
-        &:hover:not(:disabled) {
-          background-color: $btn-secondary-hover;
-          color: $text-primary;
-          border-color: $border-strong;
+        @media (hover: hover) {
+          &:hover:not(:disabled) {
+            background-color: $btn-secondary-hover;
+            color: $text-primary;
+            border-color: $border-strong;
+          }
         }
 
         &:disabled {
